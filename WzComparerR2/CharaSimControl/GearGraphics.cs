@@ -16,6 +16,7 @@ using TextFormatFlags = System.Windows.Forms.TextFormatFlags;
 using WzComparerR2.Text;
 using WzComparerR2.WzLib;
 using WzComparerR2.Common;
+using System.Globalization;
 
 namespace WzComparerR2.CharaSimControl
 {
@@ -1343,7 +1344,13 @@ namespace WzComparerR2.CharaSimControl
                     switch (colorID)
                     {
                         case "c": color = GearGraphics.OrangeBrushColor; break;
-                        default: color = this.defaultColor; break;
+                        default:
+                            if (colorID.Length == 8 && uint.TryParse(colorID, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out uint val)) // try ARGB
+                            {
+                                color = Color.FromArgb(unchecked((int)val));
+                                break;
+                            }
+                            color = this.defaultColor; break;
                     }
                 }
                 if (!(this.FontTable?.TryGetValue(fontID, out font) ?? false))
