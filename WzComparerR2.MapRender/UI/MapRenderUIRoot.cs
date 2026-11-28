@@ -10,6 +10,7 @@ using EmptyKeys.UserInterface.Media;
 using EmptyKeys.UserInterface.Media.Effects;
 using EmptyKeys.UserInterface.Themes;
 using EmptyKeys.UserInterface.Data;
+using WzComparerR2.MapRender.UI.Styles;
 using Res = CharaSimResource.Resource;
 using MRes = WzComparerR2.MapRender.Properties.Resources;
 
@@ -31,8 +32,8 @@ namespace WzComparerR2.MapRender.UI
         public event EventHandler InputUpdated;
         public ContentPresenter ContentControl { get; private set; }
         public UIMirrorFrame MirrorFrame { get; private set; }
-        public UIMinimap2 Minimap { get; private set; }
-        public UIWorldMap WorldMap { get; private set; }
+        public UIMinimap3 Minimap { get; private set; }
+        public UIWorldMap2 WorldMap { get; private set; }
         public UITopBar TopBar { get; private set; }
         public UIChatBox ChatBox { get; private set; }
         public UITeleport Teleport { get; private set; }
@@ -55,17 +56,18 @@ namespace WzComparerR2.MapRender.UI
             this.MirrorFrame = mirrorFrame;
             this.Windows.Add(mirrorFrame);
 
-            var minimap = new UIMinimap2();
+            var minimap = new UIMinimap3();
             minimap.Parent = this;
             this.Minimap = minimap;
             this.Windows.Add(minimap);
 
-            var worldmap = new UIWorldMap();
+            var worldmap = new UIWorldMap2();
             worldmap.Parent = this;
             worldmap.Hide();
             worldmap.Visible += Worldmap_Visible;
             this.WorldMap = worldmap;
             this.Windows.Add(worldmap);
+            minimap.WorldMapClick += (_, _) => this.WorldMap.Toggle();
 
             var topBar = new UITopBar();
             topBar.Parent = this;
@@ -101,34 +103,6 @@ namespace WzComparerR2.MapRender.UI
             ImageManager.Instance.AddImage(nameof(MRes.Basic_img_BtCancel4_mouseOver_0));
             ImageManager.Instance.AddImage(nameof(MRes.Basic_img_BtCancel4_pressed_0));
             ImageManager.Instance.AddImage(nameof(MRes.Basic_img_BtCancel4_disabled_0));
-            ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_WorldMap_button_goToCurrentMap_normal_0));
-            ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_WorldMap_button_goToCurrentMap_mouseOver_0));
-            ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_WorldMap_button_goToCurrentMap_pressed_0));
-            ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_WorldMap_button_goToCurrentMap_disabled_0));
-            ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_WorldMap_button_goToUpperWorldMap_normal_0));
-            ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_WorldMap_button_goToUpperWorldMap_mouseOver_0));
-            ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_WorldMap_button_goToUpperWorldMap_pressed_0));
-            ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_WorldMap_button_goToUpperWorldMap_disabled_0));
-            ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_MiniMap_BtTown_normal_0));
-            ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_MiniMap_BtTown_mouseOver_0));
-            ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_MiniMap_BtTown_pressed_0));
-            ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_MiniMap_BtTown_disabled_0));
-            ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_MiniMap_BtMap_normal_0));
-            ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_MiniMap_BtMap_mouseOver_0));
-            ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_MiniMap_BtMap_pressed_0));
-            ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_MiniMap_BtMap_disabled_0));
-            ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_MiniMap_BtNavigation_normal_0));
-            ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_MiniMap_BtNavigation_mouseOver_0));
-            ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_MiniMap_BtNavigation_pressed_0));
-            ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_MiniMap_BtNavigation_disabled_0));
-            ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_MiniMap_BtNpc_normal_0));
-            ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_MiniMap_BtNpc_mouseOver_0));
-            ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_MiniMap_BtNpc_pressed_0));
-            ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_MiniMap_BtNpc_disabled_0));
-            ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_MiniMap_BtFilter_normal_0));
-            ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_MiniMap_BtFilter_mouseOver_0));
-            ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_MiniMap_BtFilter_pressed_0));
-            ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_MiniMap_BtFilter_disabled_0));
             ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_WorldMap_button_close_normal_0));
             ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_WorldMap_button_close_mouseOver_0));
             ImageManager.Instance.AddImage(nameof(MRes.UI_UIMap_img_WorldMap_button_close_pressed_0));
@@ -138,7 +112,7 @@ namespace WzComparerR2.MapRender.UI
 
         private void Worldmap_Visible(object sender, RoutedEventArgs e)
         {
-            UIWorldMap wnd = sender as UIWorldMap;
+            var wnd = (UIWorldMap2)sender;
             wnd.Left = (int)Math.Max(0, (this.Width - wnd.Width) / 2);
             wnd.Top = (int)Math.Max(0, (this.Height - wnd.Height) / 2);
 
@@ -241,6 +215,7 @@ namespace WzComparerR2.MapRender.UI
             ImageManager.Instance.ClearCache();
             SoundManager.Instance.ClearCache();
             EffectManager.Instance.ClearCache();
+            UIHelper.ClearTextBrushCache();
             FontManager.DefaultFont = null;
         }
 

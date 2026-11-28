@@ -16,6 +16,7 @@ namespace WzComparerR2.MapRender.Config
             this.Volume = 1f;
             this.MuteOnLeaveFocus = true;
             this.ClipMapRegion = true;
+            this.WorldMap_ShowPathImage = false;
         }
 
         [ConfigurationProperty("volume")]
@@ -72,6 +73,13 @@ namespace WzComparerR2.MapRender.Config
         {
             get { return (ConfigItem<bool>)this["worldMap.UseImageNameAsInfoName"]; }
             set { this["worldMap.UseImageNameAsInfoName"] = value; }
+        }
+
+        [ConfigurationProperty("worldMap.ShowPathImage")]
+        public ConfigItem<bool> WorldMap_ShowPathImage
+        {
+            get { return (ConfigItem<bool>)this["worldMap.ShowPathImage"]; }
+            set { this["worldMap.ShowPathImage"] = value; }
         }
 
         [ConfigurationProperty("screenshotBackgroundColor")]

@@ -11,6 +11,7 @@ using EmptyKeys.UserInterface;
 using EmptyKeys.UserInterface.Controls;
 using EmptyKeys.UserInterface.Input;
 using EmptyKeys.UserInterface.Media;
+using EmptyKeys.UserInterface.Media.Imaging;
 using EmptyKeys.UserInterface.Data;
 using Microsoft.Xna.Framework.Graphics;
 using System.Globalization;
@@ -19,7 +20,108 @@ namespace WzComparerR2.MapRender.UI
 {
     static class UIHelper
     {
+        private static readonly Dictionary<uint, SolidColorBrush> textBrushes = new Dictionary<uint, SolidColorBrush>();
+
+        public static Image AddResourceImage(Canvas canvas, string assetName, float left, float top)
+        {
+            var texture = Engine.Instance.AssetManager.LoadTexture(null, assetName);
+            var image = new Image
+            {
+                Source = new BitmapImage { Texture = texture },
+                Width = texture.Width,
+                Height = texture.Height,
+                Stretch = Stretch.None,
+            };
+            Canvas.SetLeft(image, left);
+            Canvas.SetTop(image, top);
+            canvas.Children.Add(image);
+            return image;
+        }
+
+        public static TextBlock AddLabel(Canvas canvas, FontBase font, float left, float top, Brush foreground, TextWrapping textWrapping = TextWrapping.NoWrap, string text = "")
+        {
+            var label = new TextBlock
+            {
+                Font = font,
+                Foreground = foreground,
+                TextWrapping = textWrapping,
+                IsHitTestVisible = false,
+                Text = text,
+            };
+            Canvas.SetLeft(label, left);
+            Canvas.SetTop(label, top);
+            canvas.Children.Add(label);
+            return label;
+        }
+
+        public static void AddTextBlocks(Canvas canvas, TooltipHelper.TextBlock[] blocks)
+        {
+            IWcR2Font lastFont = null;
+            FontBase font = null;
+            foreach (var block in blocks)
+            {
+                if (string.IsNullOrEmpty(block.Text) || block.Font == null)
+                {
+                    continue;
+                }
+
+                if (!ReferenceEquals(lastFont, block.Font))
+                {
+                    lastFont = block.Font;
+                    font = Engine.Instance.Renderer.CreateFont(lastFont);
+                }
+
+                var color = block.ForeColor;
+                if (!textBrushes.TryGetValue(color.PackedValue, out var brush))
+                {
+                    brush = new SolidColorBrush(new ColorW(color.R, color.G, color.B, color.A));
+                    textBrushes.Add(color.PackedValue, brush);
+                }
+                AddLabel(canvas, font, block.Position.X, block.Position.Y, brush, text: block.Text);
+            }
+        }
+
+        public static void ClearTextBrushCache()
+        {
+            textBrushes.Clear();
+        }
+
+        public static string CompactText(string text, float width, FontBase font)
+        {
+            const string ellipsis = "...";
+            if (text.Length == 0 || font == null || float.IsPositiveInfinity(width) || font.MeasureString(text, 1, 1).Width <= width)
+            {
+                return text;
+            }
+            if (font.MeasureString(ellipsis, 1, 1).Width > width)
+            {
+                return string.Empty;
+            }
+
+            int[] textElements = StringInfo.ParseCombiningCharacters(text);
+            int low = 0;
+            int high = textElements.Length - 1;
+            while (low < high)
+            {
+                int mid = low + (high - low + 1) / 2;
+                if (font.MeasureString(text.Substring(0, textElements[mid]) + ellipsis, 1, 1).Width <= width)
+                {
+                    low = mid;
+                }
+                else
+                {
+                    high = mid - 1;
+                }
+            }
+            return text.Substring(0, textElements[low]) + ellipsis;
+        }
+
         public static IDisposable RegisterClickEvent<T>(UIElement control, Func<UIElement, PointF, T> getItemFunc, Action<T, bool> onClick)
+        {
+            return RegisterClickEvent<T>(control, getItemFunc, (item, _, ctrlOn) => onClick?.Invoke(item, ctrlOn));
+        }
+
+        public static IDisposable RegisterClickEvent<T>(UIElement control, Func<UIElement, PointF, T> getItemFunc, Action<T, PointF, bool> onClick)
         {
             var holder = new ClickEventHolder<T>(control)
             {
@@ -35,7 +137,7 @@ namespace WzComparerR2.MapRender.UI
             var holder = new ClickEventHolder<T>(root, control)
             {
                 GetItemFunc = getItemFunc,
-                ClickFunc = onClick,
+                ClickFunc = (item, _, ctrlOn) => onClick?.Invoke(item, ctrlOn),
             };
             holder.Register();
             return holder;
@@ -132,7 +234,7 @@ namespace WzComparerR2.MapRender.UI
             public UIElement Root { get; private set; }
             public UIElement Control { get; private set; }
             public Func<UIElement, PointF, T> GetItemFunc { get; set; }
-            public Action<T, bool> ClickFunc { get; set; }
+            public Action<T, PointF, bool> ClickFunc { get; set; }
 
             private T item;
             private bool ctrlOn => (this.Root as MapRenderUIRoot)?.CtrlOn ?? false;
@@ -161,10 +263,11 @@ namespace WzComparerR2.MapRender.UI
             {
                 if (GetItemFunc != null && e.ChangedButton == EmptyKeys.UserInterface.Input.MouseButton.Left)
                 {
-                    T item = GetItemFunc.Invoke(this.Control, e.GetPosition(this.Control));
+                    var pos = e.GetPosition(this.Control);
+                    T item = GetItemFunc.Invoke(this.Control, pos);
                     if (item != null && object.Equals(item, this.item))
                     {
-                        this.ClickFunc?.Invoke(item, ctrlOn);
+                        this.ClickFunc?.Invoke(item, pos, ctrlOn);
                     }
                     this.item = default(T);
                 }

@@ -118,14 +118,200 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="Basic_img_ComboBox_normal_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\resources\basic.img.combobox.normal.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Basic_img_VScr112_enabled_base" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.VScr112.enabled.base.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Basic_img_ComboBox_normal_1" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\resources\basic.img.combobox.normal.1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Basic_img_VScr112_enabled_prev0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.VScr112.enabled.prev0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Basic_img_ComboBox_normal_2" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\resources\basic.img.combobox.normal.2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Basic_img_VScr112_enabled_prev1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.VScr112.enabled.prev1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Basic_img_VScr112_enabled_prev2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.VScr112.enabled.prev2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Basic_img_VScr112_enabled_next0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.VScr112.enabled.next0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Basic_img_VScr112_enabled_next1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.VScr112.enabled.next1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Basic_img_VScr112_enabled_next2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.VScr112.enabled.next2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Basic_img_VScr112_enabled_thumb0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.VScr112.enabled.thumb0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Basic_img_VScr112_enabled_thumb1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.VScr112.enabled.thumb1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Basic_img_VScr112_enabled_thumb2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.VScr112.enabled.thumb2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_mapLimit_0_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.mapLimit.0.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_mapLimit_1_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.mapLimit.1.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_mapLimit_2_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.mapLimit.2.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_mapLimit_3_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.mapLimit.3.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_mapLimit_4_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.mapLimit.4.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_mapLimit_num_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.mapLimit.num.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_mapLimit_num_1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.mapLimit.num.1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_mapLimit_num_2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.mapLimit.num.2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_mapLimit_num_3" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.mapLimit.num.3.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_mapLimit_num_4" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.mapLimit.num.4.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_mapLimit_num_5" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.mapLimit.num.5.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_mapLimit_num_6" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.mapLimit.num.6.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_mapLimit_num_7" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.mapLimit.num.7.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_mapLimit_num_8" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.mapLimit.num.8.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_mapLimit_num_9" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.mapLimit.num.9.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_layer_mapInfoCover" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.layer_mapInfoCover.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_layer_mapInfoNormal" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.layer_mapInfoNormal.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_layer_mapNameNormal" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.layer_mapNameNormal.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_backgrnd" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.backgrnd.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_button_bookMark_normal_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.button_bookMark.normal.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_button_bookMark_mouseOver_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.button_bookMark.mouseOver.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_button_bookMark_pressed_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.button_bookMark.pressed.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_button_bookMark_disabled_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.button_bookMark.disabled.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_button_close_normal_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.button_close.normal.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_button_close_mouseOver_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.button_close.mouseOver.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_button_close_pressed_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.button_close.pressed.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_button_close_disabled_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.button_close.disabled.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_button_goToCurrentMap_normal_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.button_goToCurrentMap.normal.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_button_goToCurrentMap_mouseOver_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.button_goToCurrentMap.mouseOver.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_button_goToCurrentMap_pressed_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.button_goToCurrentMap.pressed.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_button_goToCurrentMap_disabled_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.button_goToCurrentMap.disabled.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_button_goToUpperWorldMap_normal_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.button_goToUpperWorldMap.normal.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_button_goToUpperWorldMap_mouseOver_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.button_goToUpperWorldMap.mouseOver.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_button_goToUpperWorldMap_pressed_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.button_goToUpperWorldMap.pressed.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_button_goToUpperWorldMap_disabled_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.button_goToUpperWorldMap.disabled.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_button_navigation_normal_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.button_navigation.normal.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_button_navigation_mouseOver_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.button_navigation.mouseOver.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_button_navigation_pressed_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.button_navigation.pressed.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_button_navigation_disabled_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.button_navigation.disabled.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_button_search_normal_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.button_search.normal.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_button_search_mouseOver_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.button_search.mouseOver.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_button_search_pressed_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.button_search.pressed.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_button_search_disabled_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.button_search.disabled.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Basic_img_ComboBox21_normal_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.ComboBox21.normal.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Basic_img_ComboBox21_normal_1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.ComboBox21.normal.1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Basic_img_ComboBox21_normal_2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.ComboBox21.normal.2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Basic_img_ComboBox21_pressed_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.ComboBox21.pressed.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Basic_img_ComboBox21_pressed_1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.ComboBox21.pressed.1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Basic_img_ComboBox21_pressed_2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.ComboBox21.pressed.2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Basic_img_ComboBox21_mouseOver_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.ComboBox21.mouseOver.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Basic_img_ComboBox21_mouseOver_1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.ComboBox21.mouseOver.1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Basic_img_ComboBox21_mouseOver_2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.ComboBox21.mouseOver.2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Basic_img_ComboBox21_disabled_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.ComboBox21.disabled.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Basic_img_ComboBox21_disabled_1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.ComboBox21.disabled.1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Basic_img_ComboBox21_disabled_2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.ComboBox21.disabled.2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Basic_img_ShowLevel_0_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Basic.img.ShowLevel.0.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -187,11 +373,11 @@
   <data name="UIWindow_img_ToolTip_WorldMap_Line" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\UIWindow.img.ToolTip.WorldMap.Line.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="UIWindow_img_ToolTip_WorldMap_Mob" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UIWindow.img.ToolTip.WorldMap.Mob.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="UIWindow_img_ToolTip_WorldMap_Mob_old" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIWindow.img.ToolTip.WorldMap.Mob.old.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="UIWindow_img_ToolTip_WorldMap_Npc" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UIWindow.img.ToolTip.WorldMap.Npc.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="UIWindow_img_ToolTip_WorldMap_Npc_old" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIWindow.img.ToolTip.WorldMap.Npc.old.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="UIWindow_img_ToolTip_WorldMap_StarForce" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\UIWindow.img.ToolTip.WorldMap.StarForce.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -280,123 +466,6 @@
   <data name="UIWindow2_img_Teleport_customBG" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\UIWindow2_img_Teleport_customBG.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="UI_UIMap_img_WorldMap_backgrnd" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.WorldMap.backgrnd.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_MaxMap_c" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.MaxMap.c.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_MaxMap_e" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.MaxMap.e.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_MaxMap_n" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.MaxMap.n.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_MaxMap_ne" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.MaxMap.ne.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_MaxMap_nw" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.MaxMap.nw.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_MaxMap_s" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.MaxMap.s.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_MaxMap_se" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.MaxMap.se.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_MaxMap_sw" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.MaxMap.sw.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_MaxMap_w" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.MaxMap.w.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_WorldMap_button_goToCurrentMap_disabled_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.WorldMap.button_goToCurrentMap.disabled.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_WorldMap_button_goToCurrentMap_mouseOver_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.WorldMap.button_goToCurrentMap.mouseOver.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_WorldMap_button_goToCurrentMap_normal_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.WorldMap.button_goToCurrentMap.normal.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_WorldMap_button_goToCurrentMap_pressed_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.WorldMap.button_goToCurrentMap.pressed.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_WorldMap_button_goToUpperWorldMap_disabled_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.WorldMap.button_goToUpperWorldMap.disabled.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_WorldMap_button_goToUpperWorldMap_mouseOver_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.WorldMap.button_goToUpperWorldMap.mouseOver.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_WorldMap_button_goToUpperWorldMap_normal_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.WorldMap.button_goToUpperWorldMap.normal.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_WorldMap_button_goToUpperWorldMap_pressed_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.WorldMap.button_goToUpperWorldMap.pressed.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_BtFilter_disabled_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.BtFilter.disabled.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_BtFilter_mouseOver_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.BtFilter.mouseOver.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_BtFilter_normal_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.BtFilter.normal.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_BtFilter_pressed_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.BtFilter.pressed.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_BtMap_disabled_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.BtMap.disabled.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_BtMap_mouseOver_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.BtMap.mouseOver.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_BtMap_normal_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.BtMap.normal.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_BtMap_pressed_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.BtMap.pressed.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_BtNavigation_disabled_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.BtNavigation.disabled.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_BtNavigation_mouseOver_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.BtNavigation.mouseOver.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_BtNavigation_normal_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.BtNavigation.normal.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_BtNavigation_pressed_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.BtNavigation.pressed.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_BtNpc_disabled_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.BtNpc.disabled.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_BtNpc_mouseOver_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.BtNpc.mouseOver.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_BtNpc_normal_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.BtNpc.normal.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_BtNpc_pressed_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.BtNpc.pressed.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_BtTown_disabled_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.BtTown.disabled.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_BtTown_mouseOver_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.BtTown.mouseOver.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_BtTown_normal_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.BtTown.normal.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_BtTown_pressed_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.BtTown.pressed.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UI_UIMap_img_MiniMap_MaxMap_sw2" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.MaxMap.sw2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="UI_UIMap_img_WorldMap_button_close_disabled_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\UI.UIMap.img.WorldMap.button_close.disabled.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -409,16 +478,265 @@
   <data name="UI_UIMap_img_WorldMap_button_close_pressed_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\UI.UIMap.img.WorldMap.button_close.pressed.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="UI_UIMap_img_WorldMap_mapInfo_layer_mapInfoCover" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.WorldMap.mapInfo.layer_mapInfoCover.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="UIMap_img_WorldMap_mapInfo_lifeMob_icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.lifeMob.icon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="UI_UIMap_img_MiniMap_Min_c" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.Min.c.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="UIMap_img_WorldMap_mapInfo_lifeMob_mouseOverBase" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.lifeMob.mouseOverBase.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="UI_UIMap_img_MiniMap_Min_e" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.Min.e.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="UIMap_img_WorldMap_mapInfo_lifeNpc_icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.lifeNpc.icon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="UI_UIMap_img_MiniMap_Min_w" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\UI.UIMap.img.MiniMap.Min.w.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="UIMap_img_WorldMap_mapInfo_lifeNpc_mouseOverBase" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.lifeNpc.mouseOverBase.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Basic_img_VScr111_enabled_base" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.VScr111.enabled.base.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Basic_img_VScr111_enabled_next0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.VScr111.enabled.next0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Basic_img_VScr111_enabled_next1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.VScr111.enabled.next1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Basic_img_VScr111_enabled_next2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.VScr111.enabled.next2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Basic_img_VScr111_enabled_prev0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.VScr111.enabled.prev0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Basic_img_VScr111_enabled_prev1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.VScr111.enabled.prev1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Basic_img_VScr111_enabled_prev2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.VScr111.enabled.prev2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Basic_img_VScr111_enabled_thumb0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.VScr111.enabled.thumb0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Basic_img_VScr111_enabled_thumb1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.VScr111.enabled.thumb1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Basic_img_VScr111_enabled_thumb2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Basic.img.VScr111.enabled.thumb2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_button_navigationStart_disabled_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.button_navigationStart.disabled.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_button_navigationStart_mouseOver_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.button_navigationStart.mouseOver.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_button_navigationStart_normal_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.button_navigationStart.normal.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_button_navigationStart_pressed_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.button_navigationStart.pressed.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_button_premiumTeleport1_disabled_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.button_premiumTeleport1.disabled.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_button_premiumTeleport1_mouseOver_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.button_premiumTeleport1.mouseOver.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_button_premiumTeleport1_normal_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.button_premiumTeleport1.normal.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_button_premiumTeleport1_pressed_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.button_premiumTeleport1.pressed.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_button_teleport_disabled_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.button_teleport.disabled.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_button_teleport_mouseOver_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.button_teleport.mouseOver.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_button_teleport_normal_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.button_teleport.normal.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_button_teleport_pressed_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.button_teleport.pressed.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIWindow_img_ToolTip_WorldMap_Mob" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIWindow.img.ToolTip.WorldMap.Mob.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIWindow_img_ToolTip_WorldMap_Npc" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIWindow.img.ToolTip.WorldMap.Npc.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_fieldType_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.fieldType.0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_WorldMap_mapInfo_fieldType_1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.WorldMap.mapInfo.fieldType.1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UIMap_img_MiniMap_BtFilter_disabled_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.BtFilter.disabled.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_BtFilter_mouseOver_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.BtFilter.mouseOver.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_BtFilter_normal_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.BtFilter.normal.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_BtFilter_pressed_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.BtFilter.pressed.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_BtMap_disabled_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.BtMap.disabled.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_BtMap_mouseOver_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.BtMap.mouseOver.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_BtMap_normal_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.BtMap.normal.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_BtMap_pressed_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.BtMap.pressed.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_BtNavigation_disabled_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.BtNavigation.disabled.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_BtNavigation_mouseOver_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.BtNavigation.mouseOver.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_BtNavigation_normal_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.BtNavigation.normal.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_BtNavigation_pressed_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.BtNavigation.pressed.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_BtNpc_disabled_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.BtNpc.disabled.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_BtNpc_mouseOver_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.BtNpc.mouseOver.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_BtNpc_normal_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.BtNpc.normal.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_BtNpc_pressed_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.BtNpc.pressed.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_BtTown_disabled_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.BtTown.disabled.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_BtTown_mouseOver_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.BtTown.mouseOver.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_BtTown_normal_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.BtTown.normal.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_BtTown_pressed_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.BtTown.pressed.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_button_big_disabled_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.button_big.disabled.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_button_big_mouseOver_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.button_big.mouseOver.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_button_big_normal_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.button_big.normal.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_button_big_pressed_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.button_big.pressed.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_button_max_disabled_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.button_max.disabled.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_button_max_mouseOver_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.button_max.mouseOver.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_button_max_normal_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.button_max.normal.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_button_max_pressed_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.button_max.pressed.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_button_min_disabled_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.button_min.disabled.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_button_min_mouseOver_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.button_min.mouseOver.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_button_min_normal_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.button_min.normal.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_button_min_pressed_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.button_min.pressed.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_button_small_disabled_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.button_small.disabled.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_button_small_mouseOver_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.button_small.mouseOver.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_button_small_normal_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.button_small.normal.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_button_small_pressed_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.button_small.pressed.0.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_MaxMap_c" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.MaxMap.c.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_MaxMap_e" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.MaxMap.e.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_MaxMap_n" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.MaxMap.n.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_MaxMap_ne" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.MaxMap.ne.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_MaxMap_nw" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.MaxMap.nw.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_MaxMap_s" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.MaxMap.s.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_MaxMap_se" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.MaxMap.se.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_MaxMap_sw" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.MaxMap.sw.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_MaxMap_w" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.MaxMap.w.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_Min_c" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.Min.c.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_Min_e" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.Min.e.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_Min_w" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.Min.w.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_MinMap_c" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.MinMap.c.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_MinMap_e" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.MinMap.e.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_MinMap_n" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.MinMap.n.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_MinMap_ne" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.MinMap.ne.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_MinMap_nw" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.MinMap.nw.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_MinMap_s" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.MinMap.s.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_MinMap_se" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.MinMap.se.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_MinMap_sw" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.MinMap.sw.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="UIMap_img_MiniMap_MinMap_w" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\UIMap.img.MiniMap.MinMap.w.png;System.Drawing.Bitmap, System.Drawing</value>
   </data>
 </root>

@@ -193,6 +193,8 @@ namespace WzComparerR2.MapRender.UI
 
             List<TextBlock> blocks;
 
+            public Color DefaultColor { get; set; } = Color.White;
+
             public TextBlock[] LayoutFormatText(IWcR2Font font, string s, int width, ref int y, int height)
             {
                 this.blocks = new List<TextBlock>();
@@ -253,7 +255,11 @@ namespace WzComparerR2.MapRender.UI
                     case "c":
                         return new Color(255, 153, 0);
                     default:
-                        return Color.White;
+                        if (ColorWConverter.TryParse(colorID, out var color))
+                        {
+                            return new Color(color.R, color.G, color.B, color.A);
+                        }
+                        return this.DefaultColor;
                 }
             }
 
