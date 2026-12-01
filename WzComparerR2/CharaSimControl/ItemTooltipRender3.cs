@@ -1002,7 +1002,7 @@ namespace WzComparerR2.CharaSimControl
                     if ((!CompareMode && CharaSimLoader.LoadedSetItems.TryGetValue((int)setID, out setItem))
                         || (CompareMode && (setItem = CharaSimLoader.LoadSetItem((int)setID, this.SourceWzFile)) != null))
                     {
-                        string wonderGradeString = null;
+                        string wonderGradeString = "";
                         string setItemName = setItem.SetItemName;
                         string setSkillName = "";
                         switch (value)
@@ -1033,10 +1033,18 @@ namespace WzComparerR2.CharaSimControl
                                 wonderGradeString = "月光夢幻";
                                 setSkillName = "月光夢幻";
                                 break;
+                            case 6:
+                                wonderGradeString = "月光迷你";
+                                setSkillName = "月光迷你";
+                                break;
                         }
-                        if (wonderGradeString != null)
+                        if (wonderGradeString != "")
                         {
-                            desc += $"\n裝備時可獲得#c{setSkillName}#，裝備的#c{setItemName}#種類越多，該套裝效果越強。\n#c{setItemName}#可借助月光的力量，#c獲得更遠範圍的道具#。";
+                            desc += $"\n裝備時可獲得#c{setSkillName}#，裝備的#c{setItemName}#種類越多，該套裝效果越強。";
+                        }
+                        if (value == 6)
+                        {
+                            desc += $"\n#c{setItemName}#可借助月光的力量，#c獲得更遠範圍的道具#。";
                         }
                     }
                 }
