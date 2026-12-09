@@ -306,6 +306,14 @@ namespace WzComparerR2
             isFFmpegExist(sender, e);
         }
 
+        private void btnWebPPreset_Click(object sender, EventArgs e)
+        {
+            GifEncoder = 5;
+            BackgroundType = ImageBackgroundType.Transparent;
+            MinMixedAlpha = 0;
+            BackgroundColor = Color.White;
+        }
+
         private void btnDefaultPreset_Click(object sender, EventArgs e)
         {
             GifEncoder = 0;

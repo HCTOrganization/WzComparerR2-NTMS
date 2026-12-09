@@ -39,6 +39,7 @@
             this.comboItem6 = new DevComponents.Editors.ComboItem();
             this.comboItem7 = new DevComponents.Editors.ComboItem();
             this.comboItem8 = new DevComponents.Editors.ComboItem();
+            this.comboItem9 = new DevComponents.Editors.ComboItem();
             this.labelX3 = new DevComponents.DotNetBar.LabelX();
             this.slider1 = new DevComponents.DotNetBar.Controls.Slider();
             this.labelX4 = new DevComponents.DotNetBar.LabelX();
@@ -87,6 +88,7 @@
             this.btnBlueBackdropMP4Preset = new DevComponents.DotNetBar.ButtonItem();
             this.btnTransparentMOVPreset = new DevComponents.DotNetBar.ButtonItem();
             this.btnTransparentWebMPreset = new DevComponents.DotNetBar.ButtonItem();
+            this.btnWebPPreset = new DevComponents.DotNetBar.ButtonItem();
             this.btnDefaultPreset = new DevComponents.DotNetBar.ButtonItem();
             this.panelExMosaic.SuspendLayout();
             this.panelExColor.SuspendLayout();
@@ -141,6 +143,7 @@
             this.btnBlueBackdropMP4Preset,
             this.btnTransparentMOVPreset,
             this.btnTransparentWebMPreset,
+            this.btnWebPPreset,
             this.btnDefaultPreset});
             //
             // btnDiscordPreset
@@ -178,6 +181,12 @@
             this.btnTransparentWebMPreset.Name = "btnTransparentWebMPreset";
             this.btnTransparentWebMPreset.Text = "透明 WebM (用於線上分享)";
             this.btnTransparentWebMPreset.Click += new System.EventHandler(this.btnTransparentWebMPreset_Click);
+            //
+            // btnWebPPreset
+            //
+            this.btnWebPPreset.Name = "btnWebPPreset";
+            this.btnWebPPreset.Text = "透明 WebP (用於線上分享)";
+            this.btnWebPPreset.Click += new System.EventHandler(this.btnWebPPreset_Click);
             //
             // btnDefaultPreset
             //
@@ -225,7 +234,8 @@
             this.comboItem2,
             this.comboItem6,
             this.comboItem7,
-            this.comboItem8});
+            this.comboItem8,
+            this.comboItem9});
             this.comboBoxEx1.Location = new System.Drawing.Point(80, 178);
             this.comboBoxEx1.Name = "comboBoxEx1";
             this.comboBoxEx1.Size = new System.Drawing.Size(160, 21);
@@ -251,6 +261,10 @@
             // comboItem8
             // 
             this.comboItem8.Text = "以前的GIF編碼器";
+            // 
+            // comboItem9
+            // 
+            this.comboItem9.Text = "WebP編碼器";
             // 
             // labelX3
             // 
@@ -925,6 +939,7 @@
         private DevComponents.DotNetBar.Controls.TextBoxX textBoxX1;
         private DevComponents.Editors.ComboItem comboItem7;
         private DevComponents.Editors.ComboItem comboItem8;
+        private DevComponents.Editors.ComboItem comboItem9;
         private DevComponents.DotNetBar.LabelX labelX12;
         private DevComponents.DotNetBar.Controls.TextBoxX textBoxX3;
         private DevComponents.DotNetBar.LabelX labelX13;
@@ -935,6 +950,7 @@
         private DevComponents.DotNetBar.ButtonItem btnBlueBackdropMP4Preset;
         private DevComponents.DotNetBar.ButtonItem btnTransparentMOVPreset;
         private DevComponents.DotNetBar.ButtonItem btnTransparentWebMPreset;
+        private DevComponents.DotNetBar.ButtonItem btnWebPPreset;
         private DevComponents.DotNetBar.ButtonItem btnDefaultPreset;
     }
 }

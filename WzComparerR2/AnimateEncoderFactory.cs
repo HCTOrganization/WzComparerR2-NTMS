@@ -61,6 +61,13 @@ namespace WzComparerR2
                 Name = nameof(BuildInGifEncoder),
                 CreateEncoderCallback = () => new BuildInGifEncoder(),
             });
+
+            registeredEncoders.Add(5, new AnimateEncoderProvider<WebPEncoder>
+            {
+                ID = 5,
+                Name = nameof(WebPEncoder),
+                CreateEncoderCallback = () => new WebPEncoder(),
+            });
         }
 
         public static GifEncoder CreateEncoder(ImageHandlerConfig config)
