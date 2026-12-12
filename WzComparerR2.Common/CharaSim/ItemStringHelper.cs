@@ -820,7 +820,7 @@ namespace WzComparerR2.CharaSim
                 case GearType.onmyoSen: return "陰陽扇";
                 case GearType.kannaReifu: return "靈符";
 
-                case GearType.carta: return "卡塔";
+                case GearType.carta: return "祕卷";
                 case GearType.magicQuill: return "魔法羽毛筆";
 
                 case GearType.equipBag: return "裝備背包";
