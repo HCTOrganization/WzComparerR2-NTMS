@@ -679,6 +679,8 @@ namespace WzComparerR2.CharaSim
                     return GearType.authenticSymbol;
                 case 1714:
                     return GearType.grandAuthenticSymbol;
+                case 1715:
+                    return GearType.primeAuthenticSymbol;
                 case 1726:
                     return GearType.magicQuill;
             }

@@ -803,6 +803,7 @@ namespace WzComparerR2.CharaSim
                 case GearType.arcaneSymbol: return "秘法符文";
                 case GearType.authenticSymbol: return "真實符文";
                 case GearType.grandAuthenticSymbol: return "豪華真實符文";
+                case GearType.primeAuthenticSymbol: return "Prime真實符文";
 
                 case GearType.jewel: return "寳玉";
 

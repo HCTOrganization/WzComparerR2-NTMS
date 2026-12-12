@@ -816,7 +816,7 @@ namespace WzComparerR2.CharaSimControl
                 TextRenderer.DrawText(g, "成長值：1 / 12 ( 8% )", GearGraphics.EquipDetailFont, new Point(13, picH), ((SolidBrush)GearGraphics.OrangeBrush3).Color, TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
                 picH += 16;
             }
-            else if (Gear.ItemID / 1000 == 1713)
+            else if (Gear.ItemID / 1000 == 1713 || Gear.ItemID / 1000 == 1715)
             {
                 TextRenderer.DrawText(g, "成長等級 : 1", GearGraphics.EquipDetailFont, new Point(13, picH), ((SolidBrush)GearGraphics.OrangeBrush3).Color, TextFormatFlags.NoPadding);
                 picH += 16;

@@ -578,6 +578,10 @@ namespace WzComparerR2.CharaSim
         /// </summary>
         grandAuthenticSymbol = 1714,
         /// <summary>
+        /// 그랜드 어센틱심볼 1715
+        /// </summary>
+        primeAuthenticSymbol = 1715,
+        /// <summary>
         /// 마법깃펜 1726
         /// </summary>
         magicQuill = 1726,
