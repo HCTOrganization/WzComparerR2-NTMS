@@ -98,7 +98,7 @@ namespace WzComparerR2.CharaSim
 
         private const string GTranslateBaseURL = "https://translate.googleapis.com/translate_a/t";
         private const string NTranslateBaseURL = "https://naveropenapi.apigw.ntruss.com";
-        private const string GlossaryTablePath = "TranslationCache/Glossary.csv";
+        private const string GlossaryTablePath = "Glossary.csv";
 
         private static readonly List<string> CurrencyBaseURLs = new List<string>()
         {
@@ -1373,8 +1373,15 @@ namespace WzComparerR2.CharaSim
         {
             _idNameDict = new Dictionary<int, string>();
 
+            // Skill DB exports can contain non-numeric skillID rows (e.g. "pack_ignore").
+            // Skip rows that fail to read instead of aborting the whole lookup.
+            var config = new CsvConfiguration(CultureInfo.InvariantCulture)
+            {
+                ReadingExceptionOccurred = args => false
+            };
+
             using (var reader = new StreamReader(csvPath))
-            using (var csv = new CsvReader(reader, CultureInfo.InvariantCulture))
+            using (var csv = new CsvReader(reader, config))
             {
                 csv.Context.RegisterClassMap<RecordMap>();
                 var records = csv.GetRecords<SkillRecord>();
