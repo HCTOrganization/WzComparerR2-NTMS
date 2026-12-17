@@ -63,8 +63,14 @@ namespace WzComparerR2.UnityLib.Classic
         public const int CurrentVersion = 7;
 
         private const string JsonPrefix = "assets/wzassets/json/";
-        private const string SoundPrefix = "assets/wzdata/sound/";
-        private static readonly string[] SoundSuffixes = new[] { ".mp3", ".wav" };
+
+        /// <summary>v3.0.1 起的聲音容器前綴：<c>assets/wzassets/sound/&lt;LOCALE&gt;/…</c>。</summary>
+        private const string SoundPrefixNew = "assets/wzassets/sound/";
+
+        /// <summary>v3.0.1 之前的聲音容器前綴：<c>assets/wzdata/sound/…</c>（無語系段）。</summary>
+        private const string SoundPrefixOld = "assets/wzdata/sound/";
+
+        private static readonly string[] SoundSuffixes = new[] { ".mp3", ".wav", ".ogg" };
 
         private ClassicCatalog(string rootPath)
         {
@@ -792,18 +798,70 @@ namespace WzComparerR2.UnityLib.Classic
                 }
                 return null;
             }
-            if (lower.StartsWith(SoundPrefix, StringComparison.Ordinal))
+            // 聲音：同時支援新舊兩種容器配置。
+            if (lower.StartsWith(SoundPrefixNew, StringComparison.Ordinal))
             {
-                foreach (string suffix in SoundSuffixes)
+                string stripped = StripSoundSuffix(path, lower, SoundPrefixNew);
+                return stripped == null ? null : NormalizeSoundNew(stripped);
+            }
+            if (lower.StartsWith(SoundPrefixOld, StringComparison.Ordinal))
+            {
+                string stripped = StripSoundSuffix(path, lower, SoundPrefixOld);
+                return stripped == null ? null : "Sound/" + stripped;
+            }
+            return null;
+        }
+
+        /// <summary>去掉聲音前綴與副檔名，回傳中間的相對路徑；副檔名不符時回 null。</summary>
+        private static string StripSoundSuffix(string path, string lower, string prefix)
+        {
+            foreach (string suffix in SoundSuffixes)
+            {
+                if (lower.EndsWith(suffix, StringComparison.Ordinal))
                 {
-                    if (lower.EndsWith(suffix, StringComparison.Ordinal))
-                    {
-                        string stripped = path.Substring(SoundPrefix.Length);
-                        return "Sound/" + stripped.Substring(0, stripped.Length - suffix.Length);
-                    }
+                    return path.Substring(prefix.Length, path.Length - prefix.Length - suffix.Length);
                 }
             }
             return null;
+        }
+
+        /// <summary>
+        /// 把 <c>assets/wzassets/sound/</c> 之後的相對路徑整理成 WZ 索引鍵（v3.0.1 配置）。
+        /// <para>
+        /// v3.0.1 的聲音容器路徑為 <c>Assets/WzAssets/Sound/&lt;LOCALE&gt;/…</c>，
+        /// 第一段是語系（TW/CN/JP/KR 等）。去掉語系後若還有一層 <c>Sound/</c>
+        /// （BGM 等直接對應 WZ 的 <c>Sound.wz</c> 類別），也一併去掉，最後統一冠上
+        /// <c>Sound/</c>。例如：
+        /// <c>CN/Sound/Bgm00/FloralLife</c> → <c>Sound/Bgm00/FloralLife</c>、
+        /// <c>CN/Effect/BasicEff/Flame/sound0</c> → <c>Sound/Effect/BasicEff/Flame/sound0</c>。
+        /// </para>
+        /// </summary>
+        private static string NormalizeSoundNew(string stripped)
+        {
+            if (string.IsNullOrEmpty(stripped))
+            {
+                return null;
+            }
+
+            // 去掉語系段（第一段）。
+            int slash = stripped.IndexOf('/');
+            if (slash < 0)
+            {
+                return null; // 只有語系、沒有實際內容
+            }
+            string rest = stripped.Substring(slash + 1);
+
+            // BGM 等位於多一層的 "Sound/" 之下，對應 WZ 的 Sound.wz 類別；一併去掉。
+            if (rest.StartsWith("Sound/", StringComparison.OrdinalIgnoreCase))
+            {
+                rest = rest.Substring("Sound/".Length);
+            }
+
+            if (string.IsNullOrEmpty(rest))
+            {
+                return null;
+            }
+            return "Sound/" + rest;
         }
 
         private static bool TryParseNumericName(string name, out long value)
