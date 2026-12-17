@@ -59,6 +59,26 @@ namespace WzComparerR2.UnityLib.Classic
             }
         }
 
+        /// <summary>
+        /// 以 <see cref="ClassicWzSource.GetImageInfo"/> 低成本填入尺寸與簽章（不解碼 atlas、不編碼 PNG）。
+        /// <see cref="Wz_Png.DataLength"/> 為簽章摺疊後的 31 位元值（非 0）；查無圖時三者皆為 0，與空圖一致。
+        /// 需要真實像素或 PNG 時仍使用 <see cref="GetPng"/>。
+        /// </summary>
+        protected override bool TryFillExternalInfo()
+        {
+            UnityImageInfo info;
+            if (!this.source.GetImageInfo(this.Path, out info))
+            {
+                return false;
+            }
+            long signature = info.Signature;
+            int length = (int)((signature ^ (signature >> 32)) & 0x7FFFFFFF);
+            this.Width = info.Width;
+            this.Height = info.Height;
+            this.DataLength = length == 0 ? 1 : length;
+            return true;
+        }
+
         byte[] IWzPngSource.GetPngData()
         {
             return this.GetPng();

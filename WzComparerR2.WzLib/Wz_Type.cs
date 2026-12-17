@@ -15,6 +15,7 @@ namespace WzComparerR2.WzLib
         DataMap,
         Effect,
         Etc,
+        Feature, // Classic Only
         Item,
         Language,
         Map,

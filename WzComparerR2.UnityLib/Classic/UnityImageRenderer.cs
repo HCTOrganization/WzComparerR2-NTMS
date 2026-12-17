@@ -34,7 +34,7 @@ namespace WzComparerR2.UnityLib.Classic
         private readonly Dictionary<string, object> sheetCache = new Dictionary<string, object>(StringComparer.Ordinal);
         private readonly List<string> sheetCacheOrder = new List<string>();
 
-        /// <summary>跨兄弟 img 的 sheet 搜尋上限（避免在龐大目錄建立索引）。</summary>
+        /// <summary>兄弟 img のシートを横断検索するときの上限（巨大ディレクトリでの索引構築を避ける）。</summary>
         private const int MaxCrossSheetSiblings = 256;
         private readonly object crossSheetLock = new object();
         private readonly Dictionary<string, Dictionary<string, string>> crossSheetIndex =
@@ -91,8 +91,8 @@ namespace WzComparerR2.UnityLib.Classic
         }
 
         /// <summary>
-        /// 解析（或從快取取）spritesheet 索引資料。同一個 spritesheet 通常包含大量 sprite，
-        /// 每個 canvas 都重新解析會讓批次處理變得非常慢。
+        /// spritesheet 索引データを解析します（キャッシュがあればそれを使用）。1 つの spritesheet には通常大量の sprite が含まれるため、
+        /// canvas ごとに再解析するとバッチ処理が非常に遅くなります。
         /// </summary>
         private T GetParsedSheet<T>(UnityEntryLocation location, Func<byte[], T> parser) where T : class
         {
@@ -113,7 +113,7 @@ namespace WzComparerR2.UnityLib.Classic
             UnityMonoBehaviourInfo mono = UnityObjectParsers.ParseMonoBehaviour(payload, true);
             if (mono.HeaderLength > payload.Length)
             {
-                throw new UnityException("SpriteSheet MonoBehaviour header 越界");
+                throw new UnityException("SpriteSheet MonoBehaviour header が範囲外です");
             }
             T parsed = parser(Slice(payload, mono.HeaderLength));
 
@@ -132,8 +132,8 @@ namespace WzComparerR2.UnityLib.Classic
         }
 
         /// <summary>
-        /// 解碼（或從快取取）atlas 頁的 RGBA 像素。同一頁通常會被多個 canvas 共用，
-        /// 沒有快取時每個 canvas 都要重新解碼整頁，批次處理（例如比較工具）會非常慢。
+        /// atlas ページの RGBA ピクセルをデコードします（キャッシュがあればそれを使用）。同じページは複数の canvas で共有されるため、
+        /// キャッシュがないと canvas ごとにページ全体を再デコードするため、バッチ処理（例: 比較ツール）が非常に遅くなります。
         /// </summary>
         private byte[] GetAtlasPixels(UnityEntryLocation location, UnityTexture2DInfo texture, byte[] data)
         {
@@ -199,7 +199,7 @@ namespace WzComparerR2.UnityLib.Classic
             {
                 return cached;
             }
-            byte[] image = this.GetImageUncached(path);
+            byte[] image = this.GetImageUncached(path, null);
             if (image != null)
             {
                 return this.CacheImage(path, image);
@@ -246,10 +246,10 @@ namespace WzComparerR2.UnityLib.Classic
             return null;
         }
 
-        private byte[] GetImageUncached(string path)
+        private byte[] GetImageUncached(string path, ImageProbe probe)
         {
             // spriteset 素材（TW/UI/...、Common/UI/...）：不在 catalog.Entries，
-            // 用 SetAssets 的鍵做「地域前綴 + 前綴比對」；語系優先，其次 Common。
+            // SetAssets のキーで「地域プレフィックス + 前方一致」を行います。ロケール優先、次に Common。
             foreach (SetAssetLookup lookup in this.GetSetAssetLookups(path))
             {
                 Dictionary<string, UnitySetSpriteEntry> asset;
@@ -261,7 +261,7 @@ namespace WzComparerR2.UnityLib.Classic
                 UnitySetSpriteEntry spriteEntry = PickSetSprite(asset, lookup.Inner);
                 if (spriteEntry != null)
                 {
-                    return this.RenderSetSprite(spriteEntry);
+                    return this.RenderSetSprite(spriteEntry, probe);
                 }
             }
 
@@ -307,8 +307,8 @@ namespace WzComparerR2.UnityLib.Classic
                 {
                     continue;
                 }
-                // 地域變體（如 Map/Back/blueCave2 的 CN）只收錄該地域改動過的 sprite；
-                // 其餘節點要回退到 COMMON 的索引。
+                // 地域バリエーション（例: Map/Back/blueCave2 の CN）にはその地域で変更された sprite のみが含まれるため、
+                // それ以外のノードは COMMON の索引にフォールバックします。
                 UnitySheetEntry fallback = null;
                 UnitySheetEntry common;
                 if (variants.TryGetValue("COMMON", out common) && !ReferenceEquals(common, entry))
@@ -316,12 +316,12 @@ namespace WzComparerR2.UnityLib.Classic
                     fallback = common;
                 }
                 bool perImage = string.Equals(candidate, imageKey, StringComparison.Ordinal);
-                byte[] sheetImage = this.RenderSheet(entry, fallback, candidate, imageKey, inner, perImage);
+                byte[] sheetImage = this.RenderSheet(entry, fallback, candidate, imageKey, inner, perImage, probe);
                 if (sheetImage != null)
                 {
                     return sheetImage;
                 }
-                // 此 img 的 sheet 沒有該 sprite 時，嘗試其他候選或兄弟 sheet。
+                // この img のシートに sprite が無い場合は他の候補・兄弟シートを試します。
             }
 
             Dictionary<string, UnitySetSpriteEntry> setAsset = this.catalog.Image.FindSpriteAsset(imageKey);
@@ -330,20 +330,20 @@ namespace WzComparerR2.UnityLib.Classic
                 UnitySetSpriteEntry spriteEntry = PickSetSprite(setAsset, inner);
                 if (spriteEntry != null)
                 {
-                    return this.RenderSetSprite(spriteEntry);
+                    return this.RenderSetSprite(spriteEntry, probe);
                 }
             }
 
-            // Classic World 客戶端有時只把 img 的部分 sprite 放在其他 img 的 atlas 中
-            // （例如 Character/PetEquip/01802000.img/5000036/angry/0 只存在於 01802006 的 sheet 中）。
-            // 若在自身的 sheet 找不到，則從同一父目錄的兄弟 sheet 解析。
-            return this.TryRenderFromSiblingSheet(imageKey, inner);
+            // Classic World のクライアントは img の一部の sprite を別 img の atlas にしか持たないことがあります
+            // （例: Character/PetEquip/01802000.img/5000036/angry/0 は 01802006 のシートにのみ存在）。
+            // 自 img のシートで見つからない場合は、同じ親ディレクトリの兄弟シートから解決します。
+            return this.TryRenderFromSiblingSheet(imageKey, inner, probe);
         }
 
         /// <summary>
-        /// 從兄弟 img 的 spritesheet 解析 sprite（找不到時回傳 null）。
+        /// 兄弟 img の spritesheet から sprite を解決します（見つからない場合は null）。
         /// </summary>
-        private byte[] TryRenderFromSiblingSheet(string imageKey, string inner)
+        private byte[] TryRenderFromSiblingSheet(string imageKey, string inner, ImageProbe probe)
         {
             if (string.IsNullOrEmpty(imageKey) || string.IsNullOrEmpty(inner))
             {
@@ -372,17 +372,17 @@ namespace WzComparerR2.UnityLib.Classic
             }
             try
             {
-                return this.RenderSheetEntry(entry, sheetKey, imageKey, inner, perImage: true);
+                return this.RenderSheetEntry(entry, sheetKey, imageKey, inner, true, probe);
             }
             catch (Exception ex) when (ex is UnityException || ex is ClassicAssetException)
             {
-                // 損壞的 sheet 不影響其他兄弟 sheet 的搜尋。
+                // 壊れたシートは他の兄弟シートの探索を妨げません。
                 return null;
             }
         }
 
         /// <summary>
-        /// 回傳跨父目錄直下兄弟 img sheet 的「sprite 名稱 → sheet key」索引（僅首次建立）。
+        /// 親ディレクトリ直下の兄弟 img シートを横断する「sprite 名 → シート key」索引を返します（初回のみ構築）。
         /// </summary>
         private Dictionary<string, string> GetSiblingSheetIndex(string parentPath)
         {
@@ -402,7 +402,7 @@ namespace WzComparerR2.UnityLib.Classic
                     if (key.Length <= prefix.Length || !key.StartsWith(prefix, StringComparison.Ordinal)
                         || key.IndexOf('/', prefix.Length) >= 0)
                     {
-                        continue; // 只處理直下子節點
+                        continue; // 直下の子のみ
                     }
                     sheetKeys.Add(key);
                 }
@@ -446,7 +446,7 @@ namespace WzComparerR2.UnityLib.Classic
             }
         }
 
-        /// <summary>spriteset 的一組查詢：(asset 索引鍵, sprite 名稱)。</summary>
+        /// <summary>spriteset の 1 回分の検索条件: (asset 索引キー, sprite 名)。</summary>
         private struct SetAssetLookup
         {
             public SetAssetLookup(string key, string inner)
@@ -460,8 +460,8 @@ namespace WzComparerR2.UnityLib.Classic
         }
 
         /// <summary>
-        /// 列出 spriteset 的候選索引鍵：先試路徑本身（已含 <c>Common/…</c>、<c>TW/…</c> 前綴），
-        /// 再依「目前語系 → Common」補上前綴。地域前綴不跨語系回退，避免顯示錯誤地域的圖。
+        /// spriteset の候補索引キーを列挙します: まずパス自体を試し（<c>Common/…</c>、<c>TW/…</c> プレフィックス込み）、
+        /// 続いて「現在のロケール → Common」の順でプレフィックスを補います。地域プレフィックスは別ロケールへフォールバックせず、誤った地域の画像表示を防ぎます。
         /// </summary>
         private List<SetAssetLookup> GetSetAssetLookups(string path)
         {
@@ -526,21 +526,21 @@ namespace WzComparerR2.UnityLib.Classic
         /// <summary>spritesheet → PNG（frame 切圖；映射未知時只有 img 根可輸出整頁）。</summary>
         private byte[] RenderSheet(
             UnitySheetEntry entry, UnitySheetEntry fallback, string sheetKey,
-            string imageKey, string inner, bool perImage)
+            string imageKey, string inner, bool perImage, ImageProbe probe)
         {
-            byte[] image = this.RenderSheetEntry(entry, sheetKey, imageKey, inner, perImage);
+            byte[] image = this.RenderSheetEntry(entry, sheetKey, imageKey, inner, perImage, probe);
             if (image == null && fallback != null && inner.Length > 0)
             {
-                // 地域變體只收錄該地域改動過的 sprite：缺少的節點改從 COMMON 變體取圖。
-                image = this.RenderSheetEntry(fallback, sheetKey, imageKey, inner, perImage);
+                // 地域バリエーションにはその地域で変更された sprite のみが含まれるため、不足するノードは COMMON バリエーションから画像を取得します。
+                image = this.RenderSheetEntry(fallback, sheetKey, imageKey, inner, perImage, probe);
             }
-            // 圖集中沒有這個節點的 sprite 時回 null（資料集本身缺少該圖，不是錯誤）。
+            // アトラスにこのノードの sprite がない場合は null を返します（データセット側に画像がないだけで、エラーではありません）。
             return image;
         }
 
         /// <summary>
-        /// 節點路徑的 frame 候選。WZJS 樹可能出現 <c>…/CN/0</c> 這種地域標記子樹，
-        /// 但圖集的節點鍵不含地域段；另外部分節點是單一影格的目錄（<c>…/3</c> ↔ <c>…/3/0</c>）。
+        /// ノードパスのフレーム候補。WZJS ツリーには <c>…/CN/0</c> のような地域マーカーのサブツリーが現れることがあり、
+        /// ただしアトラスのノードキーには地域セグメントが含まれません。また一部のノードは単一フレームのディレクトリです（<c>…/3</c> ↔ <c>…/3/0</c>）。
         /// </summary>
         private static List<string> GetFrameInnerCandidates(string inner)
         {
@@ -558,7 +558,7 @@ namespace WzComparerR2.UnityLib.Classic
                 candidates.Add(inner.Substring(0, inner.Length - 2));
             }
 
-            // 加入去掉地域段（CN/TW/KR/JP/COMMON）的變體。
+            // 地域セグメント（CN/TW/KR/JP/COMMON）を除いたバリエーションも追加します。
             int count = candidates.Count;
             for (int i = 0; i < count; i++)
             {
@@ -601,9 +601,9 @@ namespace WzComparerR2.UnityLib.Classic
                 || string.Equals(segment, "COMMON", StringComparison.OrdinalIgnoreCase);
         }
 
-        /// <summary>以單一圖集變體輸出 PNG；該變體沒有對應 frame 時回 null。</summary>
+        /// <summary>単一のアトラスバリエーションで PNG を出力します。対応する frame がない場合は null。</summary>
         private byte[] RenderSheetEntry(
-            UnitySheetEntry entry, string sheetKey, string imageKey, string inner, bool perImage)
+            UnitySheetEntry entry, string sheetKey, string imageKey, string inner, bool perImage, ImageProbe probe)
         {
             if (entry.IndexLocation == null)
             {
@@ -683,6 +683,11 @@ namespace WzComparerR2.UnityLib.Classic
                 sprite = hasFrame && wzss.TryGetSprite(frame, out wzssSprite) ? wzssSprite : (WzssSprite?)null;
             }
 
+            if (probe != null)
+            {
+                return ProbeSheetEntry(entry, sprite, inner, probe);
+            }
+
             // 只解碼目標 sprite 所在的 atlas 頁。
             int? wantedPage = sprite.HasValue ? sprite.Value.Page : (int?)null;
             List<AtlasPage> pages = new List<AtlasPage>();
@@ -713,12 +718,105 @@ namespace WzComparerR2.UnityLib.Classic
                     throw new UnityException("spritesheet 無 atlas 頁");
                 }
                 AtlasPage page = pages[0];
-                // 快取中的像素不可就地翻轉，複製一份再處理。
+                // キャッシュ内のピクセルは直接反転できないため、コピーしてから処理します。
                 byte[] pixels = (byte[])page.Rgba.Clone();
                 UnityTexture.FlipVertical(pixels, page.Width, page.Height);
                 return UnityTexture.ToPng(page.Width, page.Height, pixels);
             }
             return null;
+        }
+
+        /// <summary>
+        /// 取得圖片資訊（尺寸與簽章）的探測狀態。非 null 時，解析流程與 <see cref="GetImage"/> 完全相同，
+        /// 但在解碼 atlas 貼圖之前就回傳 <see cref="ProbeResolved"/>，並把結果寫入 <see cref="Info"/>。
+        /// </summary>
+        private sealed class ImageProbe
+        {
+            public UnityImageInfo Info;
+        }
+
+        /// <summary>探測模式下代表「已解析到圖片」的非 null 標記。</summary>
+        private static readonly byte[] ProbeResolved = new byte[0];
+
+        /// <summary>
+        /// 不解碼 atlas、不編碼 PNG，直接取得 canvas 圖片的尺寸與簽章。解析順序與 <see cref="GetImage"/> 相同；
+        /// 查無圖時回 false（等同 <see cref="GetImage"/> 回 null）。
+        /// </summary>
+        public bool TryGetImageInfo(string path, out UnityImageInfo info)
+        {
+            ImageProbe probe = new ImageProbe();
+            if (this.GetImageUncached(path, probe) != null)
+            {
+                info = probe.Info;
+                return true;
+            }
+            info = default(UnityImageInfo);
+            return false;
+        }
+
+        /// <summary>
+        /// sheet sprite 的探測：與實際渲染相同地解碼目標 atlas 頁並裁切出 sprite，
+        /// 但以裁切後 RGBA 的雜湊作為簽章（略過 PNG deflate）。無 sprite 的 img 根則取第一頁整頁。
+        /// atlas 頁像素有快取，因此同一頁的多個 sprite 只解碼一次。
+        /// </summary>
+        private byte[] ProbeSheetEntry(UnitySheetEntry entry, WzssSprite? sprite, string inner, ImageProbe probe)
+        {
+            int? wantedPage = sprite.HasValue ? sprite.Value.Page : (int?)null;
+            List<AtlasPage> pages = new List<AtlasPage>();
+            foreach (KeyValuePair<int, UnityEntryLocation> page in entry.AtlasPages)
+            {
+                bool needed = wantedPage.HasValue
+                    ? page.Key == wantedPage.Value
+                    : inner.Length == 0 && pages.Count == 0;
+                if (!needed)
+                {
+                    continue;
+                }
+                byte[] data = this.ReadEntry(page.Value);
+                UnityTexture2DInfo texture = UnityObjectParsers.ParseTexture2D(data, true);
+                byte[] rgba = this.GetAtlasPixels(page.Value, texture, data);
+                pages.Add(new AtlasPage(page.Key, texture.Width, texture.Height, rgba));
+            }
+
+            if (sprite.HasValue)
+            {
+                UnityRgbaImage cut = WzssIndex.CutSprite(pages, sprite.Value);
+                probe.Info = new UnityImageInfo(cut.Width, cut.Height, HashRgba(cut.Width, cut.Height, cut.Rgba));
+                return ProbeResolved;
+            }
+            if (inner.Length == 0)
+            {
+                if (pages.Count == 0)
+                {
+                    throw new UnityException("spritesheet 無 atlas 頁");
+                }
+                AtlasPage first = pages[0];
+                byte[] pixels = (byte[])first.Rgba.Clone();
+                UnityTexture.FlipVertical(pixels, first.Width, first.Height);
+                probe.Info = new UnityImageInfo(first.Width, first.Height, HashRgba(first.Width, first.Height, pixels));
+                return ProbeResolved;
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// 裁切後 RGBA 像素的廉價雜湊（FNV-1a 64），外加寬高。像素相同即雜湊相同，
+        /// 與 bundle 封裝方式無關，因此可跨版本穩定比較；略過 PNG deflate 這個最貴的步驟。
+        /// </summary>
+        private static long HashRgba(int width, int height, byte[] rgba)
+        {
+            unchecked
+            {
+                ulong h = 14695981039346656037UL;
+                const ulong prime = 1099511628211UL;
+                h = (h ^ (uint)width) * prime;
+                h = (h ^ (uint)height) * prime;
+                for (int i = 0; i < rgba.Length; i++)
+                {
+                    h = (h ^ rgba[i]) * prime;
+                }
+                return (long)h;
+            }
         }
 
         private byte[] RenderAtlasPage(UnityEntryLocation location)
@@ -730,8 +828,8 @@ namespace WzComparerR2.UnityLib.Classic
             return UnityTexture.ToPng(texture.Width, texture.Height, rgba);
         }
 
-        /// <summary>spriteset sprite → PNG（依 m_Rect，或 atlas 打包的裁切矩形切圖）。</summary>
-        private byte[] RenderSetSprite(UnitySetSpriteEntry entry)
+        /// <summary>spriteset sprite → PNG（m_Rect、または atlas 詰めの切り出し矩形で切圖）。</summary>
+        private byte[] RenderSetSprite(UnitySetSpriteEntry entry, ImageProbe probe)
         {
             byte[] spriteData = this.ReadEntry(entry.SpriteLocation);
             UnitySpriteInfo sprite = UnityObjectParsers.ParseSprite(spriteData, true);
@@ -747,6 +845,13 @@ namespace WzComparerR2.UnityLib.Classic
             byte[] rgba = this.GetAtlasPixels(location, texture, data);
             byte[] cropped = UnityTexture.CropRgba(texture.Width, texture.Height, rgba, x, y, width, height);
             UnityTexture.FlipVertical(cropped, width, height);
+            if (probe != null)
+            {
+                // 簽章用裁切後的 RGBA 像素雜湊：跨版本只要像素相同即相同（與重新封裝無關），
+                // 且略過 PNG deflate 這個最貴的步驟。
+                probe.Info = new UnityImageInfo(width, height, HashRgba(width, height, cropped));
+                return ProbeResolved;
+            }
             return UnityTexture.ToPng(width, height, cropped);
         }
 

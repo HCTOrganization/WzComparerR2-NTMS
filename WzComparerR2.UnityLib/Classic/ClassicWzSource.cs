@@ -623,6 +623,14 @@ namespace WzComparerR2.UnityLib.Classic
             return this.renderer.GetImage(path);
         }
 
+        /// <summary>
+        /// 不解碼 atlas、不編碼 PNG，取得 canvas 圖片的尺寸與簽章。查無圖時回 false。
+        /// </summary>
+        public bool GetImageInfo(string path, out UnityImageInfo info)
+        {
+            return this.renderer.TryGetImageInfo(path, out info);
+        }
+
         /// <summary>精確 frame 無法解出時的整頁 atlas 預覽（PNG bytes）。</summary>
         public byte[] GetCanvasAtlasFallback(string path)
         {

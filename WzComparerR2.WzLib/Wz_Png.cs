@@ -99,6 +99,11 @@ namespace WzComparerR2.WzLib
         /// </summary>
         public void EnsureExternalPngInfo()
         {
+            if (this.TryFillExternalInfo())
+            {
+                return;
+            }
+
             Func<byte[]> provider = this.PngDataProvider;
             if (provider == null)
             {
@@ -118,6 +123,15 @@ namespace WzComparerR2.WzLib
                 this.Width = (int)(((uint)data[16] << 24) | ((uint)data[17] << 16) | ((uint)data[18] << 8) | data[19]);
                 this.Height = (int)(((uint)data[20] << 24) | ((uint)data[21] << 16) | ((uint)data[22] << 8) | data[23]);
             }
+        }
+
+        /// <summary>
+        /// 讓外部來源以低成本直接填入 <see cref="Width"/>、<see cref="Height"/>、<see cref="DataLength"/>（不產生 PNG）。
+        /// 回傳 true 表示已填入；false 則改走 <see cref="PngDataProvider"/> 的完整流程。
+        /// </summary>
+        protected virtual bool TryFillExternalInfo()
+        {
+            return false;
         }
 
         public int GetRawDataSizePerPage() => GetUncompressedDataSize(this.Format, this.ActualScale, this.Width, this.Height);
