@@ -65,20 +65,29 @@ namespace WzComparerR2.UnityLib.Unity
             this.Parse();
         }
 
-        /// <summary>開啟磁碟上的 bundle 檔。</summary>
+        /// <summary>
+        /// 開啟磁碟上的 bundle 檔。GUPS Addressable Shield 加密的 bundle
+        /// （開頭魔數 <c>A4 AC EF 29</c>）會自動解密，未加密的 <c>UnityFS</c> bundle
+        /// 則照原樣開啟。
+        /// </summary>
         public static UnityFsBundle Open(string path)
         {
-            return new UnityFsBundle(new UnityFileDataStream(path), true);
+            IUnityDataStream source = ShieldDataStream.Wrap(new UnityFileDataStream(path), true);
+            return new UnityFsBundle(source, true);
         }
 
-        /// <summary>從任意隨機讀取來源開啟 bundle。</summary>
+        /// <summary>從任意隨機讀取來源開啟 bundle；若為 Shield 加密會自動解密。</summary>
         public static UnityFsBundle Open(IUnityDataStream source, bool ownsSource = false)
         {
             if (source == null)
             {
                 throw new ArgumentNullException(nameof(source));
             }
-            return new UnityFsBundle(source, ownsSource);
+            // Shield 加密時套上解密包裝。包裝會接手原 source 的所有權，
+            // 因此改由產生的 UnityFsBundle 負責釋放。
+            IUnityDataStream wrapped = ShieldDataStream.Wrap(source, ownsSource);
+            bool ownsWrapped = ownsSource || !ReferenceEquals(wrapped, source);
+            return new UnityFsBundle(wrapped, ownsWrapped);
         }
 
         public IReadOnlyList<BundleNode> Nodes
