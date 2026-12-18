@@ -3431,7 +3431,24 @@ namespace WzComparerR2.Comparer
                     // 變更前後的ツールチップ画像的作成
                     for (int i = 0; i < 2; i++) // 0: New, 1: Old
                     {
-                        Quest quest = Quest.CreateFromNode(this.FindWzSide(questNodePath, i), PluginManager.FindWz, PluginManager.FindWz) ?? Quest.CreateFromNode(this.FindWzSide(questNodePathLegacy, i), PluginManager.FindWz, PluginManager.FindWz, fromInfoNode: int.Parse(questID));
+                        // Render() / CreateFromNode 内部の FindWz が現在の解決スロットを参照するため、
+                        // このサイドに切り替えてから組み立てます。
+                        SetUnityResolveSlot(i);
+
+                        Quest quest;
+                        WzComparerR2.UnityLib.Classic.ClassicWzSource unitySource = GetUnityCompareSource(i);
+                        if (unitySource != null)
+                        {
+                            // Classic（Unity）はクエスト本体と表示テキストが別アセットに分かれているため、
+                            // WZ 形式の img に組み直してから Quest を生成します（FindWzSide 直読みでは name/説明が空になる）。
+                            Wz_Node questImg = WzComparerR2.UnityLib.Classic.ClassicWzBridge.BuildQuestImage(unitySource, int.Parse(questID));
+                            quest = Quest.CreateFromNode(questImg, PluginManager.FindWz, PluginManager.FindWz);
+                        }
+                        else
+                        {
+                            quest = Quest.CreateFromNode(this.FindWzSide(questNodePath, i), PluginManager.FindWz, PluginManager.FindWz) ?? Quest.CreateFromNode(this.FindWzSide(questNodePathLegacy, i), PluginManager.FindWz, PluginManager.FindWz, fromInfoNode: int.Parse(questID));
+                        }
+
                         if (quest == null)
                         {
                             isQuestNull[i] = true;
