@@ -164,6 +164,31 @@ namespace WzComparerR2.MapRender
             this.mapData.ExecuteQueue();
         }
 
+        /// <summary>
+        /// Spine で描画される LifeItem の画面上の範囲（ワールド座標）を求めます。
+        /// 描画直後に呼ぶため、スケルトンの位置と反転は既に反映されています。
+        /// </summary>
+        private static bool TryMeasureSpineLife(SceneItem item, MeshItem mesh, out Rectangle rect)
+        {
+            rect = Rectangle.Empty;
+            if (item is not LifeItem life)
+            {
+                return false;
+            }
+            switch (life.View?.Animator)
+            {
+                case SpineAnimatorV2 spineV2 when ReferenceEquals(spineV2.Skeleton, mesh.RenderObject):
+                    rect = spineV2.Measure();
+                    break;
+                case SpineAnimatorV4 spineV4 when ReferenceEquals(spineV4.Skeleton, mesh.RenderObject):
+                    rect = spineV4.Measure();
+                    break;
+                default:
+                    return false;
+            }
+            return rect.Width > 0 && rect.Height > 0;
+        }
+
         private void ApplyMapEvents(IEnumerable<ItemEvent> itemEvents, object animator, string defaultAniName)
         {
             if (itemEvents.Count() == 0 || animator is not ISpineAnimator)
@@ -434,6 +459,17 @@ namespace WzComparerR2.MapRender
                     if (kv.Value.RenderObject is Frame)
                     {
                         var frame = (Frame)kv.Value.RenderObject;
+                    }
+                    if (rectCount == 0 && TryMeasureSpineLife(kv.Key, kv.Value, out var spineRect))
+                    {
+                        // MeshBatcher は Frame しか計測しないため、Spine の MOB/NPC はクリック範囲が登録されず
+                        // クリックに反応しませんでした。描画直後のスケルトンから範囲を求めて登録します。
+                        rectCount = 1;
+                        if (rects == null || rects.Length < 1)
+                        {
+                            rects = new Rectangle[1];
+                        }
+                        rects[0] = spineRect;
                     }
                     if (rects != null && rectCount > 0)
                     {
