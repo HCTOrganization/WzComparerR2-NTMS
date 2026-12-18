@@ -260,7 +260,7 @@ namespace WzComparerR2.WzLib
                     string entryPath = entry.Text ?? string.Empty;
                     bool remove = entryPath.StartsWith("-", StringComparison.Ordinal);
                     string[] path = (remove ? entryPath.Substring(1) : entryPath).Split('\\');
-                    if (!this.TryFindMinorPatchTarget(path, out Wz_Image targetImg, out int propStart))
+                    if (!this.TryFindMinorPatchTarget(path, !remove, file, result.CreatedNodes, out Wz_Image targetImg, out int propStart))
                     {
                         result.Skipped.Add(entry.Text);
                         continue;
@@ -296,7 +296,7 @@ namespace WzComparerR2.WzLib
             }
         }
 
-        private bool TryFindMinorPatchTarget(string[] path, out Wz_Image img, out int propertyStart)
+        private bool TryFindMinorPatchTarget(string[] path, bool createMissing, Wz_File patchFile, List<Wz_Node> createdTops, out Wz_Image img, out int propertyStart)
         {
             img = null;
             propertyStart = 0;
@@ -342,6 +342,50 @@ namespace WzComparerR2.WzLib
                         return true;
                     }
                 }
+            }
+
+            // 対象 img がクライアントに存在しない: 新規追加のパッチとして img（と途中のディレクトリ）を作成します。
+            if (createMissing && roots.Count > 0)
+            {
+                int imgIndex = -1;
+                for (int i = 1; i < path.Length - 1; i++)
+                {
+                    if (path[i].EndsWith(".img", StringComparison.OrdinalIgnoreCase))
+                    {
+                        imgIndex = i;
+                        break;
+                    }
+                }
+                if (imgIndex < 0)
+                {
+                    return false;
+                }
+
+                Wz_Node cursor = roots[0];
+                Wz_Node createdTop = null;
+                for (int i = 1; i <= imgIndex; i++)
+                {
+                    Wz_Node next = cursor.Nodes[path[i]];
+                    if (next == null)
+                    {
+                        next = cursor.Nodes.Add(path[i]);
+                        createdTop ??= next;
+                        if (i == imgIndex)
+                        {
+                            var newImg = new Wz_Image(path[i], 0, 0, 0, 0, patchFile) { OwnerNode = next };
+                            newImg.MarkAsPatchOnly();
+                            next.Value = newImg;
+                        }
+                    }
+                    cursor = next;
+                }
+                if (createdTop != null)
+                {
+                    createdTops.Add(createdTop);
+                }
+                img = cursor.GetValue<Wz_Image>();
+                propertyStart = imgIndex + 1;
+                return img != null;
             }
             return false;
         }
@@ -543,6 +587,9 @@ namespace WzComparerR2.WzLib
             public int RemovedCount { get; internal set; }
 
             /// <summary>パッチが適用された Wz_Type。</summary>
+            /// <summary>パッチによって新規作成された img／ディレクトリのうち、最上位のノード。</summary>
+            public List<Wz_Node> CreatedNodes { get; } = new List<Wz_Node>();
+
             public HashSet<Wz_Type> AffectedTypes { get; } = new HashSet<Wz_Type>();
 
             /// <summary>適用先が見つからなかったエントリのパス。</summary>

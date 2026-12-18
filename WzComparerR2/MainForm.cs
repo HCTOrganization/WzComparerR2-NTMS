@@ -3479,6 +3479,36 @@ namespace WzComparerR2
                 && !wzFile.IsSubDir;
         }
 
+        /// <summary>マイナーパッチで新規作成されたノードを、ツリー（<paramref name="rootTreeNode"/> 配下）へ追加します。</summary>
+        private void AddCreatedPatchNodesToTree(Node rootTreeNode, Wz_Node rootWzNode, IEnumerable<Wz_Node> createdNodes)
+        {
+            foreach (Wz_Node created in createdNodes)
+            {
+                // created から rootWzNode までの経路を作り、ツリー側を辿ります。
+                var chain = new List<Wz_Node>();
+                Wz_Node cursor = created.ParentNode;
+                while (cursor != null && cursor != rootWzNode)
+                {
+                    chain.Insert(0, cursor);
+                    cursor = cursor.ParentNode;
+                }
+                if (cursor != rootWzNode)
+                {
+                    continue;
+                }
+
+                Node treeCursor = rootTreeNode;
+                foreach (Wz_Node wzNode in chain)
+                {
+                    treeCursor = treeCursor?.Nodes.Cast<Node>().FirstOrDefault(n => n.AsWzNode() == wzNode);
+                }
+                if (treeCursor != null && !treeCursor.Nodes.Cast<Node>().Any(n => n.AsWzNode() == created))
+                {
+                    treeCursor.Nodes.Add(createNode(created));
+                }
+            }
+        }
+
         private async void tsmi1AppendMinorPatch_Click(object sender, EventArgs e)
         {
             Wz_Node node = advTree1.SelectedNode?.AsWzNode();
@@ -3503,18 +3533,22 @@ namespace WzComparerR2
             try
             {
                 var result = wzFile.WzStructure.AppendMinorPatch(fileName);
+                if (result.CreatedNodes.Count > 0 && advTree1.SelectedNode != null)
+                {
+                    this.AddCreatedPatchNodesToTree(advTree1.SelectedNode, node, result.CreatedNodes);
+                }
                 if (result.AppliedCount > 0 && advTree1.SelectedNode != null)
                 {
                     // 表示名のみ変更します（Wz_Node.Text は型判定などに使われるため変更しません）。
                     advTree1.SelectedNode.Text = node.Text + "+" + string.Join("+", wzFile.WzStructure.MinorPatchNames);
                 }
-                labelItemStatus.Text = $"已套用小型修補: {result.AppliedCount} 項 (其中刪除: {result.RemovedCount} 項，略過: {result.Skipped.Count} 項)";
+                labelItemStatus.Text = $"已套用小型修補: {result.AppliedCount} 項 (其中刪除: {result.RemovedCount} 項，新增: {result.CreatedNodes.Count} 項，略過: {result.Skipped.Count} 項)";
                 // String/Item/Etc/Quest が変更された場合は StringLinker を再読み込みします。
                 if (result.AffectedTypes.Overlaps(new[] { Wz_Type.String, Wz_Type.Item, Wz_Type.Etc, Wz_Type.Quest }))
                 {
                     labelItemStatus.Text = "正在重新載入 StringLinker...";
                     bool linked = await Task.Run(() => this.LoadStringLinker());
-                    labelItemStatus.Text = $"已套用小型修補: {result.AppliedCount} 項 (其中刪除: {result.RemovedCount} 項，略過: {result.Skipped.Count} 項)"
+                    labelItemStatus.Text = $"已套用小型修補: {result.AppliedCount} 項 (其中刪除: {result.RemovedCount} 項，新增: {result.CreatedNodes.Count} 項，略過: {result.Skipped.Count} 項)"
                         + (linked ? "，已更新 StringLinker" : "，StringLinker 更新失敗");
                 }                if (result.Skipped.Count > 0)
                 {
