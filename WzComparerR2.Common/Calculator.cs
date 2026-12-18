@@ -369,6 +369,11 @@ namespace WzComparerR2
                     value = (Func<decimal, decimal>)Math.Floor;
                     return true;
                 }
+                else if (key == "abs")
+                {
+                    value = (Func<decimal, decimal>)Math.Abs;
+                    return true;
+                }
                 else if (key == "min")
                 {
                     value = (Func<decimal, decimal, decimal>)Math.Min;
