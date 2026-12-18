@@ -179,6 +179,7 @@ namespace WzComparerR2.DB2
                 if (ItemDir == "Pet")
                 {
                     ID = img.ImgID();
+                    Icon = null;
                     if (GetNode("Item/Pet/" + img.Text + "/info/iconD") != null)
                         Icon = GetNode("Item/Pet/" + img.Text + "/info/iconD").ExtractPng();
                     var Name = Child.GetValue2(ID + "/name", "  ");
@@ -203,6 +204,7 @@ namespace WzComparerR2.DB2
                         if (CashPackages.Contains(Iter.Text))
                         {
                             ID = Iter.Text.IDString();
+                            Icon = null;
                             if (Iter.GetNode("icon") != null)
                                 Icon = Iter.GetNode("icon").ExtractPng();
                             Grid.Rows.Add(ID, Icon, Iter.GetValue2("name", "  "), Iter.GetValue2("desc", "  "), " ");
@@ -216,8 +218,7 @@ namespace WzComparerR2.DB2
                     {
                         DumpData2(Iter);
                         ID = Iter.Text.IDString();
-                        if (Iter.GetNode("info/icon") != null)
-                            Icon = Iter.GetNode("info/icon").ExtractPng();
+                        Icon = Iter.ExtractInfoIcon();
                         Grid.Rows.Add(Iter.Text, Icon, Child.GetValue2(ID + "/name", "  "), Child.GetValue2(ID + "/desc", "  "), " ");
                     }
                 }
@@ -465,6 +466,7 @@ namespace WzComparerR2.DB2
                 if (LeftStr(img.Text, 1) != "0")
                     continue;
                 Row += 1;
+                Icon = null;
                 DumpData2(img.GetNode("info"));
                 DumpData1();
                 switch (Dir)
@@ -478,8 +480,7 @@ namespace WzComparerR2.DB2
                             Icon = img.GetNode("default/face").ExtractPng();
                         break;
                     default:
-                        if (img.GetNode("info/icon") != null)
-                            Icon = img.GetNode("info/icon").ExtractPng();
+                        Icon = img.ExtractInfoIcon();
                         break;
                 }
                 ID = img.ImgID().IDString();
@@ -1166,8 +1167,7 @@ namespace WzComparerR2.DB2
                     Name = Dict[Iter.Text.IDString()].Item1;
                     Desc = Dict[Iter.Text.IDString()].Item2;
                 }
-                if (Iter.GetNode("info/icon") != null)
-                    Icon = Iter.GetNode("info/icon").ExtractPng();
+                Icon = Iter.ExtractInfoIcon();
                 var MorphID = Iter.GetValue2("spec/morph", "").PadLeft(4, '0');
                 if (imgs.Contains(MorphID))
                 {
@@ -1248,8 +1248,7 @@ namespace WzComparerR2.DB2
                 if (GetNode("Item/Consume/0287.img/0" + CardID) != null)
                 {
                     CardEntry = GetNode("Item/Consume/0287.img/0" + CardID);
-                    if (CardEntry.GetNode("info/icon") != null)
-                        Icon = CardEntry.GetNode("info/icon").ExtractPng();
+                    Icon = CardEntry.ExtractInfoIcon();
                 }
                 else if (GetNode("Item/Consume/0238.img/0" + CardID) != null)
                 {

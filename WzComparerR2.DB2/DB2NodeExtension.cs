@@ -165,6 +165,12 @@ namespace WzComparerR2.DB2
             return FullPathToFile2(Node).Replace("/", ".");
         }
 
+        public static Bitmap ExtractInfoIcon(this Wz_Node Node)
+        {
+            var node = Node.GetNode("info/icon") ?? Node.GetNode("info/iconRaw");
+            return node?.ExtractPng();
+        }
+
         public static Wz_Node GetNode(this Wz_Node Node, string Path)
         {
             var found = Node.FindNodeByPathA(Path, true);
