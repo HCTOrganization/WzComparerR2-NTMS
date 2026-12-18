@@ -528,10 +528,14 @@ namespace WzComparerR2.UnityLib.Classic
                 case UnityClassIds.AudioClip:
                     if (source.Catalog.IsSoundImage(imageKey))
                     {
+                        // キャッシュされた UnitySoundImage の子ノードを直接 Add すると、Wz_Node が
+                        // 再親子付けで元のコレクションから外れ、列挙中変更の例外やキャッシュ破壊を招きます。
+                        // そのためクローンを渡し、共有ノードは触りません。
                         UnitySoundImage soundImage = source.GetSoundImage(imageKey);
-                        foreach (Wz_Node child in soundImage.AsWzNode().Nodes)
+                        List<Wz_Node> children = new List<Wz_Node>(soundImage.AsWzNode().Nodes);
+                        foreach (Wz_Node child in children)
                         {
-                            target.Nodes.Add(child);
+                            target.Nodes.Add((Wz_Node)child.Clone());
                         }
                     }
                     break;

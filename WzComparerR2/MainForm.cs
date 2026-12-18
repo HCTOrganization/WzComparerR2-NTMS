@@ -5067,7 +5067,19 @@ namespace WzComparerR2
         #region soundPlayer相关事件
         private void preLoadSound(Wz_Sound sound, string soundName)
         {
-            byte[] data = sound.ExtractSound();
+            byte[] data;
+            try
+            {
+                data = sound.ExtractSound();
+            }
+            catch (WzComparerR2.UnityLib.Unity.UnityException ex)
+            {
+                // 対応していないサウンド（未知の FMOD Vorbis setup など）はクラッシュさせず案内に留める。
+                MessageBoxEx.Show(this,
+                    "無法播放此音訊。\r\n" + ex.Message,
+                    LocalizedString_JP.COMMON_ERROR);
+                return;
+            }
             if (data == null || data.Length <= 0)
             {
                 return;

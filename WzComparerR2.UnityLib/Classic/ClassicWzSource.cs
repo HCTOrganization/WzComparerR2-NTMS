@@ -561,11 +561,16 @@ namespace WzComparerR2.UnityLib.Classic
             UnityAudioClipInfo clip = UnityObjectParsers.ParseAudioClip(this.ReadEntry(location), true);
             string imageKey = soundKey.Substring(0, soundKey.LastIndexOf('/'));
             int ms = (int)Math.Round(clip.Length * 1000);
+            // ExternalDataLength には FSB5 のリソースサイズ（元データのバイト数）を入れておき、
+            // 比較や一覧表示で DataLength を参照しても Ogg へ変換しないようにします
+            // （変換は再生／エクスポート時に DataProvider 経由で初めて行います）。
+            int resourceSize = clip.ResourceSize > int.MaxValue ? int.MaxValue : (int)clip.ResourceSize;
             return new WzLib.Wz_Sound(0, 0, ms, null, this.GetSoundImage(imageKey))
             {
                 ExternalChannels = clip.Channels,
                 ExternalFrequency = clip.Frequency,
                 ExternalMs = ms,
+                ExternalDataLength = resourceSize,
                 ExternalSoundType = WzLib.Wz_SoundType.Ogg,
                 DataProvider = () => this.GetSoundData(soundKey),
             };
