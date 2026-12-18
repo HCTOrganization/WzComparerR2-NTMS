@@ -1520,6 +1520,11 @@ namespace WzComparerR2
         {
             foreach (Wz_Structure wzs in openedWz)
             {
+                // マイナーパッチ適用済みの Base.wz は、パッチなしの同じファイルを別途開けるよう除外します。
+                if (wzs.MinorPatchNames.Count > 0)
+                {
+                    continue;
+                }
                 foreach (Wz_File wz_f in wzs.wz_files)
                 {
                     if (string.Compare(wz_f.Header.FileName, wzFilePath, true) == 0)
@@ -3464,6 +3469,69 @@ namespace WzComparerR2
         #endregion
 
         #region contextMenuStrip1
+        private void contextMenuStrip1_Opening(object sender, CancelEventArgs e)
+        {
+            // Base.wz（Unity クライアントを除く）のときのみ表示します。
+            Wz_Node node = advTree1.SelectedNode?.AsWzNode();
+            tsmi1AppendMinorPatch.Visible = !IsUnityNode(node)
+                && node?.Value is Wz_File wzFile
+                && wzFile.Type == Wz_Type.Base
+                && !wzFile.IsSubDir;
+        }
+
+        private async void tsmi1AppendMinorPatch_Click(object sender, EventArgs e)
+        {
+            Wz_Node node = advTree1.SelectedNode?.AsWzNode();
+            if (!(node?.Value is Wz_File wzFile) || wzFile.Type != Wz_Type.Base || wzFile.WzStructure == null)
+            {
+                return;
+            }
+
+            string fileName;
+            using (OpenFileDialog dlg = new OpenFileDialog())
+            {
+                dlg.Title = "マイナーパッチファイル（Data.wz）を選択してください。";
+                dlg.Filter = "Data.wz (マイナー修正ファイル)|*.wz;*.img|すべてのファイル|*.*";
+                dlg.FileName = "Data.wz";
+                if (dlg.ShowDialog(this) != DialogResult.OK)
+                {
+                    return;
+                }
+                fileName = dlg.FileName;
+            }
+
+            try
+            {
+                var result = wzFile.WzStructure.AppendMinorPatch(fileName);
+                if (result.AppliedCount > 0 && advTree1.SelectedNode != null)
+                {
+                    // 表示名のみ変更します（Wz_Node.Text は型判定などに使われるため変更しません）。
+                    advTree1.SelectedNode.Text = node.Text + "+" + string.Join("+", wzFile.WzStructure.MinorPatchNames);
+                }
+                labelItemStatus.Text = $"マイナーパッチを適用しました: {result.AppliedCount} 件 (うち削除: {result.RemovedCount} 件、スキップ: {result.Skipped.Count} 件)";
+                // String/Item/Etc/Quest が変更された場合は StringLinker を再読み込みします。
+                if (result.AffectedTypes.Overlaps(new[] { Wz_Type.String, Wz_Type.Item, Wz_Type.Etc, Wz_Type.Quest }))
+                {
+                    labelItemStatus.Text = "StringLinkerを再読み込み中...";
+                    bool linked = await Task.Run(() => this.LoadStringLinker());
+                    labelItemStatus.Text = $"マイナーパッチを適用しました: {result.AppliedCount} 件 (うち削除: {result.RemovedCount} 件、スキップ: {result.Skipped.Count} 件)"
+                        + (linked ? "、StringLinkerを更新しました" : "、StringLinkerの更新に失敗しました");
+                }                if (result.Skipped.Count > 0)
+                {
+                    string list = string.Join("\r\n", result.Skipped.Take(10));
+                    if (result.Skipped.Count > 10)
+                    {
+                        list += $"\r\n... 他 {result.Skipped.Count - 10} 件";
+                    }
+                    MessageBoxEx.Show(this, $"適用先が見つからなかったため、{result.Skipped.Count} 件をスキップしました。\r\n\r\n{list}", "マイナーパッチ");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBoxEx.Show(this, ex.ToString(), LocalizedString_JP.COMMON_ERROR);
+            }
+        }
+
         private void tsmi1Sort_Click(object sender, EventArgs e)
         {
             if (openedWz.Count > 0)

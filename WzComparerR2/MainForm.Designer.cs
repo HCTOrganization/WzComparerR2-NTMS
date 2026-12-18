@@ -282,6 +282,7 @@ namespace WzComparerR2
             this.tsmi1Export = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmi1DumpAsXml = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmi1SaveImgList = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsmi1AppendMinorPatch = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem5 = new System.Windows.Forms.ToolStripSeparator();
             this.tsmi1UpdateStringLinker = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmi1ExportSound = new System.Windows.Forms.ToolStripMenuItem();
@@ -3521,8 +3522,10 @@ namespace WzComparerR2
             this.toolStripMenuItem4,
             this.tsmi1Export,
             this.tsmi1DumpAsXml,
-            this.tsmi1SaveImgList});
+            this.tsmi1SaveImgList,
+            this.tsmi1AppendMinorPatch});
             this.contextMenuStrip1.Name = "contextMenuStrip1";
+            this.contextMenuStrip1.Opening += new System.ComponentModel.CancelEventHandler(this.contextMenuStrip1_Opening);
             this.contextMenuStrip1.Size = new System.Drawing.Size(155, 76);
             // 
             // tsmi1Sort
@@ -3580,6 +3583,14 @@ namespace WzComparerR2
             this.tsmi1SaveImgList.Size = new System.Drawing.Size(154, 22);
             this.tsmi1SaveImgList.Text = "將IMG清單儲存為文本";
             this.tsmi1SaveImgList.Click += new System.EventHandler(this.tsmi1SaveImgList_Click);
+            // 
+            // tsmi1AppendMinorPatch
+            // 
+            this.tsmi1AppendMinorPatch.Name = "tsmi1AppendMinorPatch";
+            this.tsmi1AppendMinorPatch.Size = new System.Drawing.Size(154, 22);
+            this.tsmi1AppendMinorPatch.Text = "マイナーパッチを追加";
+            this.tsmi1AppendMinorPatch.Visible = false;
+            this.tsmi1AppendMinorPatch.Click += new System.EventHandler(this.tsmi1AppendMinorPatch_Click);
             // 
             // elementStyle1
             // 
@@ -4211,6 +4222,7 @@ namespace WzComparerR2
         private System.Windows.Forms.ToolStripMenuItem tsmi1UpdateStringLinker;
         private System.Windows.Forms.ToolStripMenuItem tsmi1ExportSound;
         private System.Windows.Forms.ToolStripMenuItem tsmi1SaveImgList;
+        private System.Windows.Forms.ToolStripMenuItem tsmi1AppendMinorPatch;
         private DevComponents.Editors.ComboItem comboItem18;
         private DevComponents.DotNetBar.Controls.CheckBoxX chkResolvePngLink;
         private DevComponents.DotNetBar.ComboBoxItem cmbItemSkins;

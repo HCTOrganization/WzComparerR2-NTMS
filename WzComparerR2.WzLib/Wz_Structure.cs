@@ -23,10 +23,15 @@ namespace WzComparerR2.WzLib
 
         public List<Wz_File> wz_files;
         public List<IMapleStoryFile> ms_files;
+        private readonly List<Wz_File> minorPatchFiles = new List<Wz_File>();
+        private readonly List<string> minorPatchNames = new List<string>();
         public Wz_Crypto encryption;
         public Wz_Node WzNode;
         public int img_number;
         public bool has_basewz;
+
+        /// <summary>適用済みのマイナーパッチのファイル名（適用順）。</summary>
+        public IReadOnlyList<string> MinorPatchNames => this.minorPatchNames;
 
         public Encoding TextEncoding { get; set; }
         public bool AutoDetectExtFiles { get; set; }
@@ -48,6 +53,12 @@ namespace WzComparerR2.WzLib
                 f.Dispose();
             }
             this.ms_files.Clear();
+            foreach (Wz_File f in this.minorPatchFiles)
+            {
+                f.Close();
+            }
+            this.minorPatchFiles.Clear();
+            this.minorPatchNames.Clear();
             this.encryption.Reset();
             this.img_number = 0;
             this.has_basewz = false;
@@ -208,6 +219,131 @@ namespace WzComparerR2.WzLib
                 file?.Close();
                 throw;
             }
+        }
+
+        /// <summary>
+        /// Data.wz（WZ から出力された IMG 形式のマイナーパッチ）を読み込み、開いている WZ ファイルへ上書き適用します。
+        /// Data.wz のルート直下のノード名は "String\Eqp.img\Eqp\Weapon\1703962\desc" のような完全パスで、
+        /// 先頭の要素が Wz_Type、続いて img までのディレクトリ、その後ろが img 内のプロパティパスです。
+        /// 名前が '-' で始まるエントリは、そのパスのノードを削除します。
+        /// 対象の img は展開時に適用されるため、img の再展開後もパッチは維持されます。
+        /// </summary>
+        /// <exception cref="InvalidDataException">ファイルが IMG として読み込めない場合。</exception>
+        public MinorPatchResult AppendMinorPatch(string fileName)
+        {
+            Wz_File file = null;
+            try
+            {
+                file = new Wz_File(fileName, this);
+                file.TextEncoding = this.TextEncoding;
+                var node = new Wz_Node(Path.GetFileName(fileName)) { Value = file };
+                file.Node = node;
+                var imgNode = new Wz_Node(node.Text);
+                var img = new Wz_Image(node.Text, (int)file.FileStream.Length, 0, 0, 0, file)
+                {
+                    OwnerNode = imgNode,
+                    Offset = 0,
+                    IsChecksumChecked = true
+                };
+                imgNode.Value = img;
+                node.Nodes.Add(imgNode);
+
+                if (!img.TryExtract(out var ex) || img.Node.Nodes.Count == 0)
+                {
+                    throw new InvalidDataException("IMG として読み込めないか、内容が空です。", ex);
+                }
+
+                var result = new MinorPatchResult();
+                foreach (Wz_Node entry in img.Node.Nodes)
+                {
+                    // 先頭が '-' のエントリは、そのパスのノードの削除を表します。
+                    string entryPath = entry.Text ?? string.Empty;
+                    bool remove = entryPath.StartsWith("-", StringComparison.Ordinal);
+                    string[] path = (remove ? entryPath.Substring(1) : entryPath).Split('\\');
+                    if (!this.TryFindMinorPatchTarget(path, out Wz_Image targetImg, out int propStart))
+                    {
+                        result.Skipped.Add(entry.Text);
+                        continue;
+                    }
+                    targetImg.AddMinorPatch(path.Skip(propStart).ToArray(), entry, remove);
+                    result.AppliedCount++;
+                    if (Enum.TryParse(path[0], true, out Wz_Type patchedType))
+                    {
+                        result.AffectedTypes.Add(patchedType);
+                    }
+                    if (remove)
+                    {
+                        result.RemovedCount++;
+                    }
+                }
+
+                if (result.AppliedCount > 0)
+                {
+                    this.minorPatchFiles.Add(file);
+                    this.minorPatchNames.Add(Path.GetFileName(fileName));
+                    // パッチ内の canvas などが参照するため開いたままにします
+                }
+                else
+                {
+                    file.Close();
+                }
+                return result;
+            }
+            catch
+            {
+                file?.Close();
+                throw;
+            }
+        }
+
+        private bool TryFindMinorPatchTarget(string[] path, out Wz_Image img, out int propertyStart)
+        {
+            img = null;
+            propertyStart = 0;
+            if (path.Length < 3 || !Enum.TryParse(path[0], true, out Wz_Type type) || type == Wz_Type.Unknown)
+            {
+                return false;
+            }
+
+            var roots = new List<Wz_Node>();
+            Wz_File baseWz = null;
+            foreach (Wz_File wzf in this.wz_files)
+            {
+                if (wzf.Type == type && !wzf.IsSubDir && wzf.Node != null && wzf.Node.Nodes.Count > 0)
+                {
+                    roots.Add(wzf.Node);
+                }
+                else if (wzf.Type == Wz_Type.Base && !wzf.IsSubDir)
+                {
+                    baseWz = wzf;
+                }
+            }
+            if (roots.Count == 0 && baseWz != null)
+            {
+                // 新形式 (Base.wz 配下に各 WZ のディレクトリが入る構成)
+                Wz_Node dir = baseWz.Node.Nodes[type.ToString()];
+                if (dir != null && dir.Nodes.Count > 0)
+                {
+                    roots.Add(dir);
+                }
+            }
+
+            foreach (Wz_Node root in roots)
+            {
+                Wz_Node cursor = root;
+                for (int i = 1; i < path.Length - 1 && cursor != null; i++)
+                {
+                    cursor = cursor.Nodes[path[i]];
+                    var candidate = cursor?.GetValue<Wz_Image>();
+                    if (candidate != null)
+                    {
+                        img = candidate;
+                        propertyStart = i + 1;
+                        return true;
+                    }
+                }
+            }
+            return false;
         }
 
         public void LoadKMST1125DataWz(string fileName)
@@ -396,6 +532,21 @@ namespace WzComparerR2.WzLib
                 this.encryption.Pkg1EncType = pkg1KeyType;
             if (pkg2KeyType != Wz_CryptoKeyType.Unknown)
                 this.encryption.Pkg2EncType = pkg2KeyType;
+        }
+
+        public class MinorPatchResult
+        {
+            /// <summary>適用先の img が見つかり、登録できたエントリ数。</summary>
+            public int AppliedCount { get; internal set; }
+
+            /// <summary>AppliedCount のうち、ノード削除のエントリ数。</summary>
+            public int RemovedCount { get; internal set; }
+
+            /// <summary>パッチが適用された Wz_Type。</summary>
+            public HashSet<Wz_Type> AffectedTypes { get; } = new HashSet<Wz_Type>();
+
+            /// <summary>適用先が見つからなかったエントリのパス。</summary>
+            public List<string> Skipped { get; } = new List<string>();
         }
 
         #region Global Settings

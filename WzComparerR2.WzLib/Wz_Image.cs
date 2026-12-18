@@ -48,6 +48,96 @@ namespace WzComparerR2.WzLib
         private bool checEnc;
         private Stream stream;
         private Wz_CryptoKeyType encType;
+        private List<MinorPatchEntry> minorPatches;
+
+        private sealed class MinorPatchEntry
+        {
+            public string[] Path;
+            public Wz_Node Source; // 削除エントリでは null
+        }
+
+        /// <summary>
+        /// マイナーパッチ（Data.wz）で追加された上書き・削除エントリ数。
+        /// </summary>
+        public int MinorPatchCount => this.minorPatches?.Count ?? 0;
+
+        /// <summary>
+        /// マイナーパッチのエントリを登録します。img の展開時（再展開時も）に自動で適用されます。
+        /// すでに展開済みの場合は即座に適用します。
+        /// </summary>
+        /// <param name="propertyPath">img 内のプロパティパス。</param>
+        /// <param name="source">パッチ元ノード。適用時にディープコピーされます。<paramref name="remove"/> が true のときは使用されません。</param>
+        /// <param name="remove">true の場合、<paramref name="propertyPath"/> のノードを削除します。</param>
+        public void AddMinorPatch(string[] propertyPath, Wz_Node source, bool remove = false)
+        {
+            if (propertyPath == null || propertyPath.Length == 0)
+                throw new ArgumentException("propertyPath is empty.", nameof(propertyPath));
+            if (!remove && source == null)
+                throw new ArgumentNullException(nameof(source));
+
+            var entry = new MinorPatchEntry { Path = propertyPath, Source = remove ? null : source };
+            (this.minorPatches ??= new List<MinorPatchEntry>()).Add(entry);
+            if (this.extr)
+            {
+                ApplyMinorPatch(this.Node, entry);
+            }
+        }
+
+        private void ApplyMinorPatches()
+        {
+            if (this.minorPatches == null)
+                return;
+            foreach (var entry in this.minorPatches)
+            {
+                ApplyMinorPatch(this.Node, entry);
+            }
+        }
+
+        private static void ApplyMinorPatch(Wz_Node root, MinorPatchEntry entry)
+        {
+            string[] path = entry.Path;
+            string name = path[path.Length - 1];
+
+            if (entry.Source == null)
+            {
+                // 削除: 存在しないノードは何もしません
+                Wz_Node parent = root;
+                for (int i = 0; i < path.Length - 1 && parent != null; i++)
+                {
+                    parent = parent.Nodes[path[i]];
+                }
+                Wz_Node victim = parent?.Nodes[name];
+                if (victim != null)
+                {
+                    parent.Nodes.Remove(victim);
+                }
+                return;
+            }
+
+            Wz_Node cursor = root;
+            for (int i = 0; i < path.Length - 1; i++)
+            {
+                cursor = cursor.Nodes[path[i]] ?? cursor.Nodes.Add(path[i]);
+            }
+
+            var copy = (Wz_Node)entry.Source.Clone();
+            copy.Text = name;
+
+            Wz_Node target = cursor.Nodes[name];
+            if (target == null)
+            {
+                cursor.Nodes.Add(copy);
+            }
+            else
+            {
+                target.Value = copy.Value;
+                target.Nodes.Clear();
+                foreach (Wz_Node child in copy.Nodes.ToList())
+                {
+                    target.Nodes.Add(child);
+                }
+            }
+        }
 
         public string Name { get; set; }
         public IMapleStoryFile WzFile { get; set; }
@@ -198,6 +288,8 @@ namespace WzComparerR2.WzLib
                         return false;
                     }
                 }
+
+                this.ApplyMinorPatches();
             }
             e = null;
             return true;
