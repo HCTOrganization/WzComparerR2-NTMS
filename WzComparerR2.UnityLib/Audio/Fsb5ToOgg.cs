@@ -75,7 +75,7 @@ namespace WzComparerR2.UnityLib.Audio
                     int length = checked((int)ReadU32(bin, ref pos));
                     if (length < 0 || pos + length > bin.Length)
                     {
-                        throw new UnityException("埋め込み vorbis setup テーブルが破損しています");
+                        throw new UnityException("內嵌的 vorbis setup 表已損毀");
                     }
                     byte[] header = new byte[length];
                     Buffer.BlockCopy(bin, pos, header, 0, length);
@@ -95,7 +95,7 @@ namespace WzComparerR2.UnityLib.Audio
             {
                 if (stream == null)
                 {
-                    throw new UnityException("埋め込み vorbis setup テーブルが見つかりません");
+                    throw new UnityException("找不到內嵌的 vorbis setup 表");
                 }
                 using (MemoryStream buffer = new MemoryStream())
                 {
@@ -109,7 +109,7 @@ namespace WzComparerR2.UnityLib.Audio
         {
             if (pos + 4 > data.Length)
             {
-                throw new UnityException("埋め込み vorbis setup テーブルが途中で切れています");
+                throw new UnityException("內嵌的 vorbis setup 表被截斷");
             }
             uint value = (uint)(data[pos] | (data[pos + 1] << 8) | (data[pos + 2] << 16) | (data[pos + 3] << 24));
             pos += 4;
@@ -144,7 +144,7 @@ namespace WzComparerR2.UnityLib.Audio
                     int index = this.position >> 3;
                     if (index >= this.data.Length)
                     {
-                        throw new UnityException("vorbis bit reader が範囲外です");
+                        throw new UnityException("vorbis bit reader 超出範圍");
                     }
                     value |= ((this.data[index] >> (this.position & 7)) & 1) << i;
                     this.position++;
@@ -159,7 +159,7 @@ namespace WzComparerR2.UnityLib.Audio
             BitReader reader = new BitReader(setup);
             if (reader.Read(8) != 5)
             {
-                throw new UnityException("setup header が packet type 5 ではありません");
+                throw new UnityException("setup header 不是 packet type 5");
             }
             for (int i = 0; i < 6; i++)
             {
@@ -169,7 +169,7 @@ namespace WzComparerR2.UnityLib.Audio
             int modeCount = reader.Read(6) + 1;
             if (modeCount > 64)
             {
-                throw new UnityException("vorbis mode 数が異常です: " + modeCount);
+                throw new UnityException("vorbis mode 數量異常: " + modeCount);
             }
             int[] flags = new int[modeCount];
             for (int i = 0; i < modeCount; i++)
@@ -322,11 +322,11 @@ namespace WzComparerR2.UnityLib.Audio
         {
             if (fsb == null || fsb.Length < HeaderSize)
             {
-                throw new UnityException("FSB5 データが短すぎます");
+                throw new UnityException("FSB5 資料過短");
             }
             if (fsb[0] != 'F' || fsb[1] != 'S' || fsb[2] != 'B' || fsb[3] != '5')
             {
-                throw new UnityException("FSB5 形式ではありません");
+                throw new UnityException("不是 FSB5 格式");
             }
 
             uint sampleCount = BitConverter.ToUInt32(fsb, 8);
@@ -337,22 +337,22 @@ namespace WzComparerR2.UnityLib.Audio
             if (sampleCount != 1)
             {
                 throw new UnityException(string.Format(
-                    "FSB5 は単一 sample を想定していますが、実際は {0} です", sampleCount));
+                    "FSB5 預期為單一 sample，實際為 {0}", sampleCount));
             }
             if (codec != CodecVorbis)
             {
                 throw new UnityException(string.Format(
-                    "未対応の FSB5 codec: {0:x}（Vorbis {1:x} のみ対応）", codec, CodecVorbis));
+                    "不支援的 FSB5 codec: {0:x}（僅支援 Vorbis {1:x}）", codec, CodecVorbis));
             }
 
             int dataOffset = HeaderSize + sampleHeaderSize + nameSize;
             if (dataOffset + dataSize > fsb.Length)
             {
-                throw new UnityException("FSB5 data 領域が途中で切れています");
+                throw new UnityException("FSB5 data 區域被截斷");
             }
             if (sampleHeaderSize < 8)
             {
-                throw new UnityException("FSB5 sample header が短すぎます");
+                throw new UnityException("FSB5 sample header 過短");
             }
 
             // u64 ビットフィールド: bit0 hasChunks | bits1-4 freqId | bits5-6 channels
@@ -364,7 +364,7 @@ namespace WzComparerR2.UnityLib.Audio
             uint vorbisSampleCount = (uint)((meta >> 34) & 0x3FFFFFFF);
             if (frequencyId >= Frequencies.Length)
             {
-                throw new UnityException("FSB5 FrequencyId が範囲外です: " + frequencyId);
+                throw new UnityException("FSB5 FrequencyId 超出範圍: " + frequencyId);
             }
             int frequency = (int)Frequencies[frequencyId];
             int channels = ChannelCounts[channelIndex];
@@ -378,7 +378,7 @@ namespace WzComparerR2.UnityLib.Audio
                 {
                     if (p + 4 > HeaderSize + sampleHeaderSize)
                     {
-                        throw new UnityException("FSB5 chunk header が途中で切れています");
+                        throw new UnityException("FSB5 chunk header 被截斷");
                     }
                     uint info = BitConverter.ToUInt32(fsb, p);
                     bool more = (info & 1) != 0;
@@ -397,14 +397,14 @@ namespace WzComparerR2.UnityLib.Audio
             }
             if (!setupCrc.HasValue)
             {
-                throw new UnityException("FSB5 sample header に VORBISDATA chunk がありません");
+                throw new UnityException("FSB5 sample header 中沒有 VORBISDATA chunk");
             }
 
             SetupEntry setup;
             if (!GetSetups().TryGetValue(setupCrc.Value, out setup))
             {
                 throw new UnsupportedAudioException(string.Format(
-                    "未知の vorbis setup crc32: {0:x8}", setupCrc.Value));
+                    "未知的 vorbis setup crc32: {0:x8}", setupCrc.Value));
             }
             int[] blockFlags = GetBlockFlags(setup.Header, setup.SeekBit);
 
@@ -431,7 +431,7 @@ namespace WzComparerR2.UnityLib.Audio
             }
             if (packets.Count == 0)
             {
-                throw new UnityException("FSB5 に vorbis packet がありません");
+                throw new UnityException("FSB5 中沒有 vorbis packet");
             }
 
             byte[] infoPacket = new byte[30];

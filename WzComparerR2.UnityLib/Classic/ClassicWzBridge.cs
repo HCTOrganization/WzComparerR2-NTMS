@@ -618,7 +618,7 @@ namespace WzComparerR2.UnityLib.Classic
                         break;
                 }
             }
-            SetOrAddValue(info, "name", string.IsNullOrEmpty(name) ? "未知のクエスト" : name);
+            SetOrAddValue(info, "name", string.IsNullOrEmpty(name) ? "未知的任務" : name);
 
             // Check img（ターゲット NPC / モブなど）。
             Wz_Node check = source.FindNode("Quest/Check/" + id);

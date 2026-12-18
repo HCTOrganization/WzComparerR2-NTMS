@@ -250,7 +250,7 @@ namespace WzComparerR2.WzLib
 
                 if (!img.TryExtract(out var ex) || img.Node.Nodes.Count == 0)
                 {
-                    throw new InvalidDataException("IMG として読み込めないか、内容が空です。", ex);
+                    throw new InvalidDataException("無法作為 IMG 讀取，或內容為空。", ex);
                 }
 
                 var result = new MinorPatchResult();

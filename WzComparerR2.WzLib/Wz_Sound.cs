@@ -258,7 +258,7 @@ namespace WzComparerR2.WzLib
                 byte[] data = this.GetProviderData();
                 if (data == null)
                 {
-                    throw new InvalidOperationException("外部音声データが存在しません");
+                    throw new InvalidOperationException("外部音訊資料不存在");
                 }
                 if (buffer.Length - offset < data.Length)
                 {
@@ -287,7 +287,7 @@ namespace WzComparerR2.WzLib
                 byte[] data = this.GetProviderData();
                 if (data == null)
                 {
-                    throw new InvalidOperationException("外部音声データが存在しません");
+                    throw new InvalidOperationException("外部音訊資料不存在");
                 }
                 if (span.Length < data.Length)
                 {

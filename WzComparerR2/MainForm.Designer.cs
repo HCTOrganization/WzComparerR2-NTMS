@@ -3588,7 +3588,7 @@ namespace WzComparerR2
             // 
             this.tsmi1AppendMinorPatch.Name = "tsmi1AppendMinorPatch";
             this.tsmi1AppendMinorPatch.Size = new System.Drawing.Size(154, 22);
-            this.tsmi1AppendMinorPatch.Text = "マイナーパッチを追加";
+            this.tsmi1AppendMinorPatch.Text = "附加小型修補";
             this.tsmi1AppendMinorPatch.Visible = false;
             this.tsmi1AppendMinorPatch.Click += new System.EventHandler(this.tsmi1AppendMinorPatch_Click);
             // 

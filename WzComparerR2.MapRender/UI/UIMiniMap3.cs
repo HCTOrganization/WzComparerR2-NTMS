@@ -243,8 +243,8 @@ namespace WzComparerR2.MapRender.UI
             TooltipImageButton btnMap = MapRenderButtonStyle.CreateTooltipImageButton(ButtonStyle.MiniMap_Map);
             btnMap.Focusable = false;
             btnMap.Click += (_, _) => this.WorldMapClick?.Invoke(this, EventArgs.Empty);
-            btnMap.EnabledText = "クリックするとワールドマップを開きます。";
-            btnMap.DisabledText = "ワールドマップを利用できない地域です。";
+            btnMap.EnabledText = "點擊後開啟世界地圖。";
+            btnMap.DisabledText = "此地區無法使用世界地圖。";
             btnMap.Placement = TooltipImageButton.TooltipPlacement.Button;
             Canvas.SetLeft(btnMap, 0);
             Canvas.SetTop(btnMap, 5);
@@ -255,8 +255,8 @@ namespace WzComparerR2.MapRender.UI
             btnTown.Focusable = false;
             btnTown.SetBinding(Button.IsEnabledProperty, new Binding("CanReturnToTown") { Source = this });
             btnTown.Click += (_, _) => this.ReturnToTownClick?.Invoke(this, EventArgs.Empty);
-            btnTown.EnabledText = "クリックすると#mapNameEuloへ移動できます。";
-            btnTown.DisabledText = "現在の場所では使用できません。";
+            btnTown.EnabledText = "點擊後可移動至#mapNameEulo。";
+            btnTown.DisabledText = "目前位置無法使用。";
             btnTown.GetMapID = () => this.ReturnMapID;
             btnTown.Placement = TooltipImageButton.TooltipPlacement.Button;
             Canvas.SetLeft(btnTown, 0);

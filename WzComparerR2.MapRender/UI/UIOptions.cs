@@ -421,7 +421,7 @@ namespace WzComparerR2.MapRender.UI
             grid.Children.Add(chk1);
 
             CheckBox chk2 = new CheckBox();
-            chk2.Content = "pathイメージを表示";
+            chk2.Content = "顯示path圖片";
             chk2.Background = Brushes.Gray;
             chk2.SetBinding(CheckBox.IsCheckedProperty, new Binding(nameof(UIOptionsDataModel.WorldMap_ShowPathImage)));
             Grid.SetRow(chk2, 1);

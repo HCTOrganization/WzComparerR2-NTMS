@@ -3490,8 +3490,8 @@ namespace WzComparerR2
             string fileName;
             using (OpenFileDialog dlg = new OpenFileDialog())
             {
-                dlg.Title = "マイナーパッチファイル（Data.wz）を選択してください。";
-                dlg.Filter = "Data.wz (マイナー修正ファイル)|*.wz;*.img|すべてのファイル|*.*";
+                dlg.Title = "請選擇小型修補檔（Data.wz）。";
+                dlg.Filter = "Data.wz (小型修補檔)|*.wz;*.img|所有檔案|*.*";
                 dlg.FileName = "Data.wz";
                 if (dlg.ShowDialog(this) != DialogResult.OK)
                 {
@@ -3508,14 +3508,14 @@ namespace WzComparerR2
                     // 表示名のみ変更します（Wz_Node.Text は型判定などに使われるため変更しません）。
                     advTree1.SelectedNode.Text = node.Text + "+" + string.Join("+", wzFile.WzStructure.MinorPatchNames);
                 }
-                labelItemStatus.Text = $"マイナーパッチを適用しました: {result.AppliedCount} 件 (うち削除: {result.RemovedCount} 件、スキップ: {result.Skipped.Count} 件)";
+                labelItemStatus.Text = $"已套用小型修補: {result.AppliedCount} 項 (其中刪除: {result.RemovedCount} 項，略過: {result.Skipped.Count} 項)";
                 // String/Item/Etc/Quest が変更された場合は StringLinker を再読み込みします。
                 if (result.AffectedTypes.Overlaps(new[] { Wz_Type.String, Wz_Type.Item, Wz_Type.Etc, Wz_Type.Quest }))
                 {
-                    labelItemStatus.Text = "StringLinkerを再読み込み中...";
+                    labelItemStatus.Text = "正在重新載入 StringLinker...";
                     bool linked = await Task.Run(() => this.LoadStringLinker());
-                    labelItemStatus.Text = $"マイナーパッチを適用しました: {result.AppliedCount} 件 (うち削除: {result.RemovedCount} 件、スキップ: {result.Skipped.Count} 件)"
-                        + (linked ? "、StringLinkerを更新しました" : "、StringLinkerの更新に失敗しました");
+                    labelItemStatus.Text = $"已套用小型修補: {result.AppliedCount} 項 (其中刪除: {result.RemovedCount} 項，略過: {result.Skipped.Count} 項)"
+                        + (linked ? "，已更新 StringLinker" : "，StringLinker 更新失敗");
                 }                if (result.Skipped.Count > 0)
                 {
                     string list = string.Join("\r\n", result.Skipped.Take(10));
@@ -3523,7 +3523,7 @@ namespace WzComparerR2
                     {
                         list += $"\r\n... 他 {result.Skipped.Count - 10} 件";
                     }
-                    MessageBoxEx.Show(this, $"適用先が見つからなかったため、{result.Skipped.Count} 件をスキップしました。\r\n\r\n{list}", "マイナーパッチ");
+                    MessageBoxEx.Show(this, $"找不到套用目標，已略過 {result.Skipped.Count} 項。\r\n\r\n{list}", "小型修補");
                 }
             }
             catch (Exception ex)
