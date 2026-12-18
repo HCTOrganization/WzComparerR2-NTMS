@@ -119,6 +119,12 @@ namespace WzComparerR2.CharaSim
         }
         public static Mob CreateFromNode(Wz_Node node, GlobalFindNodeFunction findNode)
         {
+            // ノードが無い場合（片側だけに存在するモンスターなど）は null を返します。
+            // 呼び出し側は mob == null を「そのサイドには存在しない」として扱います。
+            if (node == null)
+            {
+                return null;
+            }
             int mobID;
             // Unity 資產的 img 節點名稱沒有 .img 後綴（如 Mob/0100100）。
             Match m = Regex.Match(node.Text, @"^(\d{7})(?:\.img)?$");

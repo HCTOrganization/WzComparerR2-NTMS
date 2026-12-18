@@ -39,6 +39,12 @@ namespace WzComparerR2.CharaSim
 
         public static Map CreateFromNode(Wz_Node node, GlobalFindNodeFunction findNode)
         {
+            // ノードが無い場合（片側だけに存在するマップなど、解決できなかったとき）は null を返します。
+            // 呼び出し側は map == null を「そのサイドには存在しない」として扱います。
+            if (node == null)
+            {
+                return null;
+            }
             Map map = new Map();
             int mapID;
             // Unity 資產的 img 節點名稱沒有 .img 後綴（如 Map/Map/Map0/100000000）。
